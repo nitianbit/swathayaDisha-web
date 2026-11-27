@@ -3373,6 +3373,29 @@ Checks (merged with web stage 38d3b66, WQ58): typecheck clean; Vitest 549/549; P
 (full suite through `pw-slot.sh`, 2 workers, temporary port 5576, config deleted). The WQ56c run on b3cb9e7: 1237 passed, 9
 skipped, 2 failed (`clinic-desk.spec.ts:1282` tablet, `pharmacy-extras.spec.ts:560` tablet), both passing when run again (4/4).
 
+## WQ61 charts (2026-11-28, branch `wq61/charts` from `wq60/visual-redesign` e612daf, merged with web stage)
+
+Owner: "colourful, charts, icons, more attractive". Small plain-SVG charts in `packages/ui/src/charts/` on WQ60's chart
+tokens, after the dataviz method (form by the data's job; colour follows the entity; thin marks, 2px surface gap, 4px
+rounded data ends, hairline grid; text in text inks; every number also as text; an accessible name per chart and per mark).
+
+- **Money today** (every home's money line and Today): a **thin segmented bar** by method (the dataviz form for one whole
+  read beside its figures), shown for two methods or more; each method's figure keeps a swatch (the bar's legend). Method
+  colours are fixed per method (`METHOD_SLOT`): cash 1, UPI 2, card 3, bank 7, wallet 5, online 6, other 8. That order passes
+  the palette validator as neighbours (light surface: lightness, chroma, CVD ΔE ≥ 11, normal-vision ≥ 23.6, contrast ≥ 3:1).
+  Two parts that are not neighbours in that order can meet when the parts between are zero (e.g. UPI and wallet: all-pairs
+  ΔE 8.5 normal, 1.2 deutan); the 2px gap and the swatched figures beside the bar carry identity then (never colour alone).
+- **Last 7 days** on each Today page (pharmacy, lab, clinic, doctor): one series of columns (≤ 24px, one colour; the day shown
+  and the largest labelled at the cap, rounded rupees; every day's exact figure and count in its tooltip, its accessible name
+  and "Show as a table"). A desk's money collected; a doctor's earnings (`earnedMinor`). **Cost:** no range read exists, so
+  it reads `GET …/today?date=&limit=1` for each of the 7 days (7 small reads on a first visit; the 6 earlier days cached for a
+  minute, the day shown read again on each visit). A server range read would make it one call.
+- **Doctor earnings by source**: ranked horizontal bars (largest first, one colour) with each part's figure and count as
+  text, under the existing chips (from `breakdown=1`).
+- **Waiting work**: an icon beside each line (the words stay; no chart: a chart adds nothing to a few counts).
+- The literal scan treats SVG drawing attributes (`viewBox`, `preserveAspectRatio`, `textAnchor`, `fill`, `stroke`, `d`) as
+  technical. `formatPaiseWhole` (i18n) for a chart's short label.
+
 ## Follow-ups
 
 

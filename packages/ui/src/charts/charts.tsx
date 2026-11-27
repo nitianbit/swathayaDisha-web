@@ -71,8 +71,8 @@ export function ColumnChart({ title, columns, current, tableLabel, headers }: {
   const [hover, setHover] = useState<string | null>(null);
   const max = Math.max(0, ...columns.map((c) => c.value));
   const H = 120;
-  const TOP = 22;
-  const BOTTOM = 24;
+  const TOP = 24;
+  const BOTTOM = 28;
   const slot = 56;
   const W = slot * columns.length;
   const bar = Math.min(24, slot - 12);
@@ -99,7 +99,7 @@ export function ColumnChart({ title, columns, current, tableLabel, headers }: {
               <rect x={i * slot} y={0} width={slot} height={H + BOTTOM} fill="transparent" />
               {h > 0 && <path d={columnPath(cx - bar / 2, top, bar, h, r)} className="chart-col-mark" />}
               {labelled && c.value > 0 && <text x={cx} y={top - 6} textAnchor="middle" className="chart-value">{c.cap ?? c.shown}</text>}
-              <text x={cx} y={H + 17} textAnchor="middle" className="chart-tick">{c.tick}</text>
+              <text x={cx} y={H + 21} textAnchor="middle" className="chart-tick">{c.tick}</text>
             </g>
           );
         })}

@@ -13,8 +13,8 @@
 .chart-col-mark { fill: var(--chart-1); }
 .chart-col:focus { outline: none; }
 .chart-col:focus-visible .chart-col-mark, .chart-col:hover .chart-col-mark { fill: var(--chart-6); }
-.chart-value { fill: var(--chart-text); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.chart-tick { fill: var(--chart-axis); font-size: 15px; }
+.chart-value { fill: var(--chart-text); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart-tick { fill: var(--chart-axis); font-size: 18px; }
 .chart-col--current .chart-tick { fill: var(--chart-text); font-weight: 700; }
 .chart-table summary { cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; color: var(--brand-strong, var(--chart-text)); }
 .chart-table table { margin-top: var(--space-2); }

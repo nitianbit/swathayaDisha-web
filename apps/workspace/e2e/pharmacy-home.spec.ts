@@ -308,6 +308,20 @@ async function exampleOne(page: Page, b: Backend, signedIn = false) {
   await page.goto('/#/pharmacy/today');
   await expect(page.getByRole('heading', { name: 'Today', level: 1 })).toBeVisible();
   await expect(money(page).getByRole('paragraph')).toHaveText(['Collected today ₹820.00', 'Cash ₹320.00 · Wallet ₹500.00', 'To collect ₹0.00']);
+  // WQ61: the split as a thin bar named with every part; the last 7 days as columns, each named with its figures (this mock
+  // answers every day with the same register).
+  await expect(money(page).getByRole('img', { name: 'Money by how it was paid: Cash ₹320.00, Wallet ₹500.00' })).toBeVisible();
+  const week = page.getByRole('figure', { name: 'Money collected, last 7 days' });
+  await expect(week.getByRole('img')).toHaveCount(7);
+  await expect(week.getByRole('img', { name: 'Thu, 26 Nov: ₹820.00, 2 entries' })).toBeVisible();
+  await week.getByText('Show as a table').click();
+  await expect(week.getByRole('row')).toHaveCount(8);
+  // Each of the 7 days read once for its totals (cached for a minute; the day shown read again on each visit).
+  const weekDays = new Set(b.calls.filter((c) => c.path.startsWith('/pharmacy-assisted/today?') && c.path.includes('limit=1'))
+    .map((c) => new URLSearchParams(c.path.split('?')[1]).get('date')));
+  await page.screenshot({ path: `/tmp/wq61-shots/pharmacy-today-${test.info().project.name}${signedIn ? '-phone' : ''}.png`, fullPage: true });
+  // (The phone journey clears the calls after an earlier visit, whose reads are still cached.)
+  if (!signedIn) expect([...weekDays].sort()).toEqual(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']);
   const rows = page.getByRole('list', { name: 'The day’s visits, sales and tests' }).getByRole('listitem');
   await expect(rows).toHaveCount(2);
   // The time only (the day is the page's); the line in the app's words (r37c `whatParts`).

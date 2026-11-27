@@ -276,7 +276,7 @@ const chips = (page: Page) => page.getByRole('group', { name: 'Which appointment
 const list = (page: Page) => page.getByRole('list', { name: 'Today’s appointments' });
 const stored = (page: Page) => page.evaluate(() => JSON.stringify({ ...sessionStorage }) + JSON.stringify({ ...localStorage }) + location.href);
 const noSidewaysScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-const shot = (page: Page, name: string) => page.screenshot({ path: `/tmp/wq56-shots/${name}-${test.info().project.name}.png`, fullPage: true });
+const shot = (page: Page, name: string) => page.screenshot({ path: `/tmp/wq61-shots/${name}-${test.info().project.name}.png`, fullPage: true });
 
 /** + New → the number → This person (a name) → Next. */
 async function newVisit(page: Page, name: string) {
@@ -671,7 +671,11 @@ test('earnings in one view by where they came from: the period sent whole, chips
   const which = earn.getByRole('group', { name: 'Which earnings' });
   await expect(which.getByRole('button')).toHaveText(['All', 'Online', 'Demo Care Clinic', 'In person, no clinic', 'Booked by partners', 'Referral cuts']);
   await which.getByRole('button', { name: 'Demo Care Clinic' }).click();
-  await expect(earn.locator('.earn-sum')).toHaveText([/Demo Care Clinic₹1,000.00/]);
+  // WQ61: ranked bars, one colour, each with its figure as text.
+  const bars = earn.getByRole('figure', { name: 'Earned by where it came from' }).getByRole('listitem');
+  await expect(bars).toHaveText([/Demo Care Clinic₹1,000.00/]);
+  await which.getByRole('button', { name: 'All' }).click();
+  await expect(bars).toHaveText([/^Online₹1,200.00/, /^Demo Care Clinic₹1,000.00/, /₹500.00/, /₹500.00/, /^Referral cuts₹100.00/]);
   await shot(page, 'earnings');
 });
 
