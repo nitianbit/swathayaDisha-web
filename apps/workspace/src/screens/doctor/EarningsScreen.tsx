@@ -5,7 +5,7 @@ import {
   type DoctorFinanceSummary as FinanceSummary, type Page,
   type DoctorPayoutDetailsInput as PayoutDetailsInput, type DoctorPayoutDetailsView as PayoutDetailsView, type SettlementAccountView,
 } from '@jansetu/api';
-import { Alert, Badge, Button, Empty, ErrorState, Loading, shared, TextField, formatDateTime } from '@jansetu/ui';
+import { Alert, Badge, BarList, Button, Empty, ErrorState, Loading, shared, TextField, formatDateTime } from '@jansetu/ui';
 import { messageOf } from '../../errors.ts';
 import { PageHeading } from '../../PageHeading.tsx';
 import { useSession } from '../../session.tsx';
@@ -419,15 +419,9 @@ function Breakdown({ d, p }: { d: DoctorContext; p: Period }) {
               ))}
             </div>
             {chip === 'all' && <p className="earned-line">{t('earn.total', { amount: rupeesOf(b.totals.netMinor) })}</p>}
-            <div className="earn-sums">
-              {shown.map((x) => (
-                <div key={x.id} className="earn-sum">
-                  <span>{x.label}</span>
-                  <strong>{rupeesOf(x.sum.netMinor)}</strong>
-                  <span className="ws-muted">{t('earn.line', { count: x.sum.count, reversed: rupeesOf(x.sum.reversedMinor) })}</span>
-                </div>
-              ))}
-            </div>
+            {/* WQ61: ranked bars (largest first, one colour), each with its figure and its count as text. */}
+            <BarList title={t('earn.chart')} rows={shown.map((x) => ({ id: x.id, label: x.label, value: x.sum.netMinor, shown: rupeesOf(x.sum.netMinor),
+              detail: t('earn.line', { count: x.sum.count, reversed: rupeesOf(x.sum.reversedMinor) }) }))} />
           </>
         )}
     </section>

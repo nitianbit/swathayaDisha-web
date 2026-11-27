@@ -38,6 +38,18 @@ export default {
   'money.refundedToday': 'Refunded today {amount}',
   'money.refundedOn': 'Refunded on {date}: {amount}',
   'money.label': 'Money of the day',
+  /** WQ61: the day's money split by how it was paid (the bar's name; each part's figure follows). */
+  'money.split': 'Money by how it was paid',
+  /** WQ61: the last seven days on Today. */
+  'week.title': 'Money collected, last 7 days',
+  'week.earnedTitle': 'Earned, last 7 days',
+  'week.loading': 'Loading the last 7 days…',
+  'week.table': 'Show as a table',
+  'week.day': 'Day',
+  'week.collected': 'Collected',
+  'week.earned': 'Earned',
+  'week.entries': 'Entries',
+  'week.count': { one: '{count} entry', other: '{count} entries' },
 
   'register.title': 'Today’s register',
   'register.caption': 'The day’s visits, sales and tests',

@@ -3,6 +3,9 @@ import { useState, type FormEvent } from 'react';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import {
+  CalendarCheck, CalendarClock, ClipboardCheck, Clock, FileCheck, FileText, PenLine, Receipt, Stethoscope, TestTube, TestTubes, TrendingDown, Upload, type LucideIcon,
+} from 'lucide-react';
+import {
   ApiError, bookingsWaiting, CONSULT_MODE_LABEL, istToday, MAX_TODO_TEXT, moneyParts, PAYMENT_METHOD_KEYS, pendingCount, TODAY_PAGE_MAX,
   TODAY_SEARCH_MAX, TODAY_SEARCH_MIN, todayLink, todoText,
   type ConsultMode, type PaymentMethodKey, type TodayAnswer, type TodayApi, type TodayDesk, type TodayItem, type Todo,
@@ -16,6 +19,7 @@ import { definitelyNotRecorded, newRequestKey } from '../../requests.ts';
 import { useFrontDesk, type FrontDesk } from './desk.tsx';
 import { HomeButton } from './visitBar.tsx';
 import { DoctorsToday } from './doctorsToday.tsx';
+import { MethodKey, MoneySplit, WeekChart } from './week.tsx';
 
 /**
  * WQ54 (P1, SIMPLE_DESIGN_PLAN_2026-11-26) / WQ54b / WQ55 (P4): the simple front-desk home, for a counter clerk used to a
@@ -117,12 +121,18 @@ const formatDay = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? formatDateWith
 /** "Collected today ₹820", then the methods that took money ("Cash ₹320 · Wallet ₹500"), then "To collect ₹x". */
 export function MoneyLine({ day, date }: { day: TodayAnswer; date: string }) {
   const collected = formatPaise(day.totals.collectedMinor);
-  const methods = moneyParts(day.totals).map((p) => t(`money.${p.key}`, { amount: formatPaise(p.minor) }));
+  const parts = moneyParts(day.totals);
   const due = day.totals.unpaidMinor;
   return (
     <section className="money-line" aria-label={t('money.label')}>
       <p className="money-main">{date === istToday() ? t('money.collectedToday', { amount: collected }) : t('money.collectedOn', { date: formatDay(date), amount: collected })}</p>
-      {methods.length > 0 && <p className="money-methods">{methods.join(' · ')}</p>}
+      {/* WQ61: the split as a thin bar; each method's figure keeps its swatch (the bar's legend). */}
+      <MoneySplit parts={parts} />
+      {parts.length > 0 && (
+        <p className="money-methods">{parts.map((p, i) => (
+          <span key={p.key}>{i > 0 ? ' · ' : ''}{parts.length > 1 && <MethodKey k={p.key} />}{t(`money.${p.key}`, { amount: formatPaise(p.minor) })}</span>
+        ))}</p>
+      )}
       <p className={due > 0 ? 'money-due money-due--warn' : 'money-due'}>{t('money.toCollect', { amount: formatPaise(due) })}</p>
       {/* r38b: what was returned that day, on its own line (collected stays as received). */}
       {(day.totals.refundedMinor ?? 0) > 0 && (
@@ -191,10 +201,22 @@ export function PendingStrip({ day, desk }: { day: TodayAnswer; desk: FrontDesk 
       {lines.length === 0 ? <span className="ws-muted">{t('pending.none')}</span>
         : lines.map((x) => (x.to === null
           // WQ55b: a line this person cannot open is plain text, not a pill that looks tappable.
-          ? <span key={x.id} className={x.failed ? 'pending-item pending-item--failed' : 'pending-item pending-item--plain'}>{x.text}</span>
-          : <Link key={x.id} className="pending-item" to={x.to}>{x.text}</Link>))}
+          ? <span key={x.id} className={x.failed ? 'pending-item pending-item--failed' : 'pending-item pending-item--plain'}><PendingIcon id={x.id} />{x.text}</span>
+          : <Link key={x.id} className="pending-item" to={x.to}><PendingIcon id={x.id} />{x.text}</Link>))}
     </div>
   );
+}
+
+/** WQ61: each waiting line's icon (with its words; never the icon alone). */
+const PENDING_ICON: Partial<Record<string, LucideIcon>> = {
+  prescriptionsToReview: ClipboardCheck, prescriptionsToWrite: PenLine, unpaidCounterSales: Receipt, unpaidBills: Receipt, deskUnbilled: Receipt,
+  consultations: Stethoscope, consultationsWaiting: Stethoscope, bookingsAwaiting: Clock, bookingsAwaitingPayment: Clock, appointmentsToConfirm: CalendarClock,
+  appointmentsToday: CalendarCheck, labBookings: TestTube, samplesToCollect: TestTubes, reportsToUpload: Upload, reportsToRelease: FileCheck, reportsDue: FileText,
+  labReportsReady: FileText, reportsReady: FileText, lowStock: TrendingDown,
+};
+function PendingIcon({ id }: { id: string }) {
+  const Icon = PENDING_ICON[id];
+  return Icon ? <Icon size={20} aria-hidden="true" className="pending-icon" /> : null;
 }
 
 /** "Thu 27 Nov" (an India date read as UTC midnight). */
@@ -438,6 +460,8 @@ function DayRegister({ desk }: { desk: FrontDesk }) {
       {!first ? (q.isError ? <Failed error={q.error} forbidden={desk.forbidden} onRetry={() => void q.refetch()} /> : <Loading label={t('register.loading')} />) : (
         <>
           <MoneyLine day={first} date={date} />
+          {/* WQ61: the last seven days (ending the day shown). */}
+          <WeekChart desk={desk} date={date} />
           <PendingStrip day={first} desk={desk} />
           <p className="ws-muted">{t('today.count', { count: shownCount(first.totals.count, items) })}</p>
           {first.truncated && <Alert tone="warn">{t('today.truncated')}</Alert>}

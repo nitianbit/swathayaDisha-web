@@ -1,0 +1,43 @@
+/* WQ61: small charts on WQ60's chart tokens. Thin marks, a 2px surface gap, recessive hairlines; text in text inks. */
+.chart-figure { margin: 0 0 var(--space-4); display: grid; gap: var(--space-2); }
+.chart-title { font-weight: 700; color: var(--chart-text); }
+.chart-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: var(--space-1); vertical-align: baseline; flex: none; }
+
+/* A thin segmented bar: 8px, fully rounded ends, no text on it. */
+.chart-segmented { display: block; width: 100%; height: 8px; border-radius: 999px; background: var(--chart-surface); }
+
+/* Columns: one series in one colour; the current column's tick is bold (never colour alone). */
+.chart-columns { display: block; width: 100%; max-width: 480px; height: auto; overflow: visible; }
+.chart-grid { stroke: var(--chart-grid); stroke-width: 1; }
+.chart-axis { stroke: var(--chart-axis); stroke-width: 1; }
+.chart-col-mark { fill: var(--chart-1); }
+.chart-col:focus { outline: none; }
+.chart-col:focus-visible .chart-col-mark, .chart-col:hover .chart-col-mark { fill: var(--chart-6); }
+.chart-value { fill: var(--chart-text); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart-tick { fill: var(--chart-axis); font-size: 15px; }
+.chart-col--current .chart-tick { fill: var(--chart-text); font-weight: 700; }
+.chart-table summary { cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; color: var(--brand-strong, var(--chart-text)); }
+.chart-table table { margin-top: var(--space-2); }
+
+/* Ranked bars: name, a bar from one baseline, the figure as text. */
+.chart-barlist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.chart-barrow { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr auto; align-items: center; gap: var(--space-3); min-height: 32px; }
+.chart-barname { overflow-wrap: anywhere; }
+.chart-bartrack { display: block; height: 16px; }
+.chart-barfill { display: block; height: 16px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.chart-barvalue { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; display: grid; justify-items: end; }
+.chart-bardetail { font-weight: 400; color: var(--muted); font-size: var(--text-sm); }
+@media (max-width: 760px) {
+  /* A narrow list: the bar drops under its name. */
+  .chart-barrow { grid-template-columns: 1fr auto; }
+  .chart-bartrack { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.chart-skeleton { height: 120px; border-radius: var(--radius); background: var(--chart-grid); opacity: 0.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart-skeleton { animation: chart-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes chart-pulse { 50% { opacity: 0.25; } }
+@media (forced-colors: active) {
+  .chart-col-mark, .chart-barfill { fill: CanvasText; background: CanvasText; }
+}

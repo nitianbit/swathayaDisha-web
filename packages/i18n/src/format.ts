@@ -30,6 +30,10 @@ export function formatRupees(value: number | undefined | null): string {
 /** Money held in paise (`*Minor`, `*Paise`). */
 export const formatPaise = (paise: number): string => RUPEES.format(paise / 100);
 
+const WHOLE_RUPEES = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+/** WQ61: paise as whole rupees, rounded ("₹1,200"): a chart's short label (the exact amount stays in its text). */
+export const formatPaiseWhole = (paise: number): string => WHOLE_RUPEES.format(Math.round(paise / 100));
+
 const dateFormats = new Map<string, Intl.DateTimeFormat>();
 
 /** An instant with these options, in the current language. */

@@ -591,6 +591,8 @@ export default {
   'visit.refusal.FOLLOW_UP_NOT_ENABLED': 'This consultation has no free follow-up.',
   /** WQ56 (r39): his earnings by where they came from. {amount}: formatted money. */
   'earn.title': 'Where your earnings came from',
+  /** WQ61: the bar chart's name. */
+  'earn.chart': 'Earned by where it came from',
   'earn.intro': 'Online, at each clinic, from bookings made by pharmacies and labs, and referral cuts. Clinic desk appointments are paid at the clinic and are not here.',
   'earn.period': 'Period',
   'earn.loading': 'Loading your earnings by source…',

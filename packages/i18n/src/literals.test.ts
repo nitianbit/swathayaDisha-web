@@ -24,6 +24,8 @@ const TECHNICAL = new Set([
   'aria-invalid', 'aria-busy', 'aria-hidden', 'aria-pressed', 'aria-checked', 'aria-modal', 'aria-atomic', 'aria-relevant',
   // Component props that take a code: a status or state to show, an id prefix, a role, whether a reason is asked.
   'status', 'state', 'idPrefix', 'viewer', 'audience', 'reason',
+  // WQ61: SVG drawing attributes (charts).
+  'viewBox', 'preserveAspectRatio', 'textAnchor', 'fill', 'stroke', 'd',
 ]);
 
 /** Object properties that hold words even when they are one word (`{ label: 'Home' }`). */

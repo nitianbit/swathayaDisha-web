@@ -138,3 +138,7 @@ export function useCooldowns() {
   const remaining = (key: string | null | undefined) => (key ? cooldownLeft(until[key], now) : 0);
   return { start, remaining };
 }
+
+// WQ61: small charts in plain SVG on WQ60's chart tokens.
+export { BarList, chartColor, ChartSkeleton, ColumnChart, SegmentedBar, Swatch } from './charts/charts.tsx';
+export type { Column, Part, Row } from './charts/charts.tsx';

@@ -75,3 +75,6 @@ body.visit-mode .ws-main { font-size: 1.0625rem; }
 .doctors-today ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .doctors-today ul li { padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--brand-soft); }
 .doctors-today ul li.doctor-busy { background: var(--canvas); color: var(--muted); }
+/* WQ61: an icon beside each waiting line (the words stay). */
+.pending-icon { flex: none; margin-right: var(--space-2); }
+.money-methods > span { white-space: nowrap; }
