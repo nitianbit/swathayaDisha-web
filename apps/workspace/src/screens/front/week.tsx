@@ -1,7 +1,7 @@
 import { useQueries } from '@tanstack/react-query';
 import { addDays, type PaymentMethodKey, type TodayTotals } from '@jansetu/api';
 import { formatDateWith, formatPaise, formatPaiseWhole } from '@jansetu/i18n';
-import { chartColor, ChartSkeleton, ColumnChart, SegmentedBar, Swatch } from '@jansetu/ui';
+import { chartColor, ChartSkeleton, ColumnChart, SegmentedBar } from '@jansetu/ui';
 import { t } from '../../i18n/home/index.ts';
 import type { FrontDesk } from './desk.tsx';
 import { Failed, todayKey } from './home.tsx';
@@ -60,5 +60,3 @@ export function WeekChart({ desk, date }: { desk: FrontDesk; date: string }) {
   );
 }
 
-/** The swatch beside a method's figure (the legend of the bar above). */
-export const MethodKey = ({ k }: { k: PaymentMethodKey }) => <Swatch color={methodColor(k)} />;
