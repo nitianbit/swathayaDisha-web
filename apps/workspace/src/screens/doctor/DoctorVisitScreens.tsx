@@ -65,7 +65,6 @@ function useOnce<B, T>(slot: string, run: (body: B, requestKey: string) => Promi
   const [busy, setBusy] = useState(false);
   const [refused, setRefused] = useState<string | null>(null);
   const [done, setDone] = useState<T | null>(null);
-  const [givenUp, setGivenUp] = useState(false);
   /** What a check or give-up of a lost booking found (kept here: the stored booking is settled by then). */
   const [outcome, setOutcome] = useState<KeyedOutcome | null>(null);
   async function transmit(request: PendingOp<B>) {
@@ -73,13 +72,12 @@ function useOnce<B, T>(slot: string, run: (body: B, requestKey: string) => Promi
     inFlight.current = true;
     setBusy(true);
     setRefused(null);
-    setGivenUp(false);
     try {
       const answer = await sendOwned(request, (body) => run(body, request.requestKey));
       if (answer.kind === 'ok') setDone(answer.value);
       if (answer.kind === 'refused') setRefused(refusalWords(answer.error));
       // WQ56d: given up meanwhile (another tab, or before a reload): this key can never book; it is settled and said.
-      if (answer.kind === 'unknown' && wasAbandoned(answer.error)) { settle(request.requestKey); setGivenUp(true); }
+      if (answer.kind === 'unknown' && wasAbandoned(answer.error)) { settle(request.requestKey); setOutcome('givenUp'); }
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -92,7 +90,7 @@ function useOnce<B, T>(slot: string, run: (body: B, requestKey: string) => Promi
     const stored = memory.get<PendingOp<B>>(slot);
     if (stored && !stored.restored && stored.body) void transmit(stored);
   };
-  return { busy, refused, givenUp, done, send, resend, settle, outcome, setOutcome, open: op, locked: busy || !!op, clear: () => { setRefused(null); setGivenUp(false); } };
+  return { busy, refused, done, send, resend, settle, outcome, setOutcome, open: op, locked: busy || !!op, clear: () => setRefused(null) };
 }
 type Once = ReturnType<typeof useOnce<unknown, unknown>>;
 
@@ -103,10 +101,9 @@ function refusalWords(err: unknown): string {
 }
 
 /** The booking's button, or after a lost answer: what is not known, Send again (the same booking) and the appointments. */
-function SendBar({ once, label, onSend }: { once: Pick<Once, 'busy' | 'refused' | 'givenUp'>; label: string | null; onSend: () => void }) {
+function SendBar({ once, label, onSend }: { once: Pick<Once, 'busy' | 'refused'>; label: string | null; onSend: () => void }) {
   return (
     <>
-      {once.givenUp && <Alert tone="ok">{t('visit.givenUp')}</Alert>}
       {once.refused && <Alert>{once.refused}</Alert>}
       {label && <div className="ws-actions"><Button busy={once.busy} onClick={onSend}>{label}</Button></div>}
     </>
@@ -440,13 +437,16 @@ function ConsultationDone({ visit, answer, found = false, actions }: { visit: Vi
   const when = { day: formatYmd(b.bookingDate), time: at ? formatClock(at.getTime()) : b.bookingTime };
   const mode = b.consultationMode ? CONSULT_MODE_LABEL[b.consultationMode as keyof typeof CONSULT_MODE_LABEL] ?? b.consultationMode : '';
   const payBy = answer.payment.payBy && !Number.isNaN(Date.parse(answer.payment.payBy)) ? answer.payment.payBy : null;
+  const now = useTicker(30_000);
+  // A found booking's pay-by time may have passed: said so, never shown as a time still to come.
+  const passed = !!payBy && Date.parse(payBy) <= now.getTime();
   return (
-    <Booked actions={actions} title={found ? t('visit.foundConsultation', { mode, ...when })
+    <Booked actions={actions} title={found ? (b.followUpOf ? t('visit.foundFollowUp', when) : t('visit.foundConsultation', { mode: mode.toLocaleLowerCase(), ...when }))
       : b.followUpOf ? t('visit.followUp.booked', when) : t('visit.online.booked', { who: visit ? visitWho(visit) : '', mode, ...when })}>
       {answer.payment.required ? (
         <>
           <p>{t('visit.online.fee', { fee: formatRupees(b.fee) })}</p>
-          <p>{payBy ? t('visit.online.payBy', { time: formatDateTime(payBy) }) : t('visit.online.payInApp')}</p>
+          <p>{passed ? t('visit.online.payTimePassed') : payBy ? t('visit.online.payBy', { time: formatDateTime(payBy) }) : t('visit.online.payInApp')}</p>
           <p>{t('visit.online.signInHint')}</p>
         </>
       ) : <p>{t('visit.online.nothingToPay')}</p>}

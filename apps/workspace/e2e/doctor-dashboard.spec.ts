@@ -35,6 +35,8 @@ interface Backend {
   delayConfirmation?: boolean;
   /** WQ56d: give a key up on the server (as another tab would). */
   abandon: (key: string) => void;
+  /** WQ56d: a found consultation's pay-by time is already past. */
+  payByPast?: boolean;
   /** WQ56d: the next create's answer waits for this gate. */
   hold?: Promise<void>;
   /** WQ56c: the next booking's connection drops before it reaches the server (nothing is recorded). */
@@ -143,7 +145,7 @@ async function mockBackend(page: Page, o: { owner?: boolean; nonSolo?: boolean; 
         const owed = r.paymentStatus !== 'paid' && r.status !== 'cancelled' && Number(r.price) > 0;
         return ok(route, { state: 'used', booking: { bookingId: made, bookingDate: r.bookingDate, bookingTime: r.bookingTime, status: r.status, paymentStatus: r.paymentStatus,
           consultationMode: r.consultationMode, fee: Number(r.price), source: 'doctor_assisted', dependentId: null, followUpOf: (r.followUp as Rec | undefined)?.isFollowUp ? 'x' : null },
-          payment: { by: 'patient_app', required: owed, payBy: owed ? new Date(NOW.getTime() + 30 * 60_000).toISOString() : null } });
+          payment: { by: 'patient_app', required: owed, payBy: owed ? new Date(NOW.getTime() + (b.payByPast ? -5 : 30) * 60_000).toISOString() : null } });
       }
       if (keyed[3] && !made) { abandoned.add(key); return ok(route, { state: 'abandoned' }); }
       return ok(route, { state: 'unknown' });
@@ -485,7 +487,8 @@ for (const kind of ['clinic', 'online', 'follow-up'] as const) {
     await page.getByRole('button', { name: 'Check whether it was booked' }).click();
     // WQ56d: a found online consultation is said as its booking was (fee, pay-by, sign-in); a follow-up has nothing to pay.
     if (kind === 'clinic') await expect(page.getByText('We found the appointment made by this request.')).toBeVisible();
-    else await expect(page.getByText(/^Found: the Video consultation on Fri, 27 Nov, 2026 at 13:00 was booked\./)).toBeVisible();
+    else if (kind === 'online') await expect(page.getByText(/^Found: the video consultation on Fri, 27 Nov, 2026 at 13:00 was booked\./)).toBeVisible();
+    else await expect(page.getByText(/^Found: the follow-up on Fri, 27 Nov, 2026 at 13:00 was booked\./)).toBeVisible();
     if (kind === 'online') {
       await expect(page.getByText('Fee ₹700.00')).toBeVisible();
       await expect(page.getByText(/^The patient pays in the Jansetu app by /)).toBeVisible();
@@ -555,6 +558,24 @@ test('WQ56d: a first send on its way says nothing is wrong; a lost answer says w
   await expect(page.getByRole('group', { name: 'Booking not confirmed' })).toHaveCount(0);
   expect(await stored(page)).not.toContain(key);
   expect(b.rows.filter((r) => r.name === 'Asha Recovery')).toHaveLength(0);
+  // A new booking starts from + New.
+  await expect(page.getByRole('link', { name: 'Go to + New' })).toBeVisible();
+});
+
+test('WQ56d: a found consultation whose payment time has passed says so (not a time gone by)', async ({ page }) => {
+  const b = await mockBackend(page, { onlyOwn: true });
+  b.loseBooking = 'online';
+  await signIn(page);
+  await newVisit(page, 'Asha Recovery');
+  await page.getByRole('navigation', { name: 'What does the patient need?' }).getByRole('link', { name: 'Online consultation (video or call)' }).click();
+  await page.getByRole('button', { name: 'Video', exact: true }).click();
+  await page.getByRole('button', { name: '13:00', exact: true }).click();
+  await page.getByRole('button', { name: /^Book.*13:00/ }).click();
+  await expect(page.getByRole('button', { name: 'Send again' })).toBeVisible();
+  b.payByPast = true;
+  await page.getByRole('button', { name: 'Check whether it was booked' }).click();
+  await expect(page.getByText('Payment time has passed. If the patient did not pay in the app, the booking has ended.')).toBeVisible();
+  await expect(page.getByText(/^The patient pays in the Jansetu app by /)).toHaveCount(0);
 });
 
 test('WQ56d: a lost booking found by its key but cancelled since is said as such', async ({ page }) => {
