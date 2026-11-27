@@ -3395,6 +3395,10 @@ rounded data ends, hairline grid; text in text inks; every number also as text; 
 - **Waiting work**: an icon beside each line (the words stay; no chart: a chart adds nothing to a few counts).
 - The literal scan treats SVG drawing attributes (`viewBox`, `preserveAspectRatio`, `textAnchor`, `fill`, `stroke`, `d`) as
   technical. `formatPaiseWhole` (i18n) for a chart's short label.
+- Checks (before WQ60's later commits): typecheck clean; Vitest 549/549; Playwright workspace 1250 passed, 9 skipped, 1 failed
+  (`clinic-desk.spec.ts:1282` tablet, the same flake as on b3cb9e7; 6/6 alone with `--repeat-each=3`), through `pw-slot.sh`,
+  2 workers, temporary port 5576 (config deleted). e2e: the money split's accessible name with each method, the 7 columns
+  and their table, the 7 days read once each; the doctor's earnings bars ranked with their figures.
 
 ## Follow-ups
 
