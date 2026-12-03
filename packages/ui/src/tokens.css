@@ -1,57 +1,63 @@
 /* Jansetu design tokens. The brand lives here only: change these to rebrand. See docs/DESIGN.md. */
 :root {
-  /* ── Primitives (raw values; components use the semantic names below). WQ60: warm and friendly, readable first:
-     every text pair here is AA or better (body ink AAA); every fill that carries white text is ≥ 4.5:1. ── */
+  /* ── Primitives: the only raw colours. Components use the semantic names below. WQ60/WQ60b: warm and friendly,
+     readable first: every text pair is AA or better (body ink AAA); every fill that carries white text is ≥ 5:1. ── */
+  --p-white: #ffffff;
   --p-ink-900: #1c2430;
   --p-ink-600: #57606b;
+  --p-slate-600: #4a5360;
   --p-sand-50: #f7f5f0;
-  --p-sand-100: #efebe3;
+  --p-sand-150: #eeebe5;
   --p-sand-200: #e4dfd5;
-  --p-white: #ffffff;
+  --p-sand-500: #857e72;
+  /* Brand teal (admins, the customer app). */
   --p-teal-700: #0b6e70;  --p-teal-800: #075456;  --p-teal-50: #e0f1ef;  --p-teal-100: #c3e4e0;
-  --p-green-700: #1e7b45; --p-green-800: #145a32; --p-green-50: #e4f3e9; --p-green-100: #c8e7d2;
-  --p-violet-700: #6741c8; --p-violet-800: #4b2b9c; --p-violet-50: #efeafb; --p-violet-100: #ddd3f6;
-  --p-blue-700: #1f62c5;  --p-blue-800: #164a96;  --p-blue-50: #e7effc;  --p-blue-100: #cddcf7;
-  --p-clay-700: #b4471a;  --p-clay-800: #873310;  --p-clay-50: #fcece3;  --p-clay-100: #f6d3c0;
+  /* Area hues, each kept apart from the status hues: leaf (85°), purple (268°), ocean (192°), indigo (236°). */
+  --p-leaf-700: #4b7510;   --p-leaf-800: #36560a;   --p-leaf-50: #eef5e1;   --p-leaf-100: #dbe9c2;
+  --p-purple-700: #7a3fbd; --p-purple-800: #5a2a92; --p-purple-50: #f3ecfb; --p-purple-100: #e4d5f5;
+  --p-ocean-700: #00708c;  --p-ocean-800: #005366;  --p-ocean-50: #e0f2f6;  --p-ocean-100: #bfe2ea;
+  --p-indigo-700: #4148b8; --p-indigo-800: #2f3590; --p-indigo-50: #eceefb; --p-indigo-100: #d6d9f5;
+  /* Status hues: green (148°), amber (39°), red (4°), blue (214°); and rose for a tile. */
+  --p-green-700: #1a7343;  --p-green-50: #e5f3eb;  --p-green-200: #b9dcc8;
+  --p-amber-800: #7a4f00;  --p-amber-50: #fff1d0;  --p-amber-200: #f0d79a;
+  --p-red-700: #b42318;    --p-red-50: #fdeceb;    --p-red-200: #f3c2bd;
+  --p-blue-700: #1d5fb8;   --p-blue-50: #e7f0fc;   --p-blue-200: #bcd3f3;
+  --p-rose-700: #a3214f;   --p-rose-50: #fce8ef;
 
   /* ── Semantic: surfaces and text ── */
   --ink: var(--p-ink-900);
   --muted: var(--p-ink-600);
   --line: var(--p-sand-200);
-  --line-strong: #857e72; /* a control's edge: ≥ 3:1 on white (WCAG 1.4.11) */
+  --line-strong: var(--p-sand-500); /* a control's edge: ≥ 3:1 on white and on --neutral-soft (WCAG 1.4.11) */
   --canvas: var(--p-sand-50);
-  --canvas-strong: var(--p-sand-100);
   --surface: var(--p-white);
 
   /* ── The brand (Jansetu teal). In a workspace area (`data-area` on the shell) the brand takes that area's colour, so
      buttons, links, the active menu item and the main tile all follow it. ── */
   --brand: var(--p-teal-700);
   --brand-strong: var(--p-teal-800);
-  --brand-ink: #ffffff;
+  --brand-ink: var(--p-white);
   --brand-soft: var(--p-teal-50);
   --brand-tint: var(--p-teal-100);
-  --accent: #c9551f;
-
-  /* ── Area accents: one colour per kind of workplace (fill with white text, strong text, soft and tint backgrounds). ── */
-  --area-pharmacy: var(--p-green-700);  --area-pharmacy-strong: var(--p-green-800);  --area-pharmacy-soft: var(--p-green-50);  --area-pharmacy-tint: var(--p-green-100);
-  --area-lab: var(--p-violet-700);      --area-lab-strong: var(--p-violet-800);      --area-lab-soft: var(--p-violet-50);      --area-lab-tint: var(--p-violet-100);
-  --area-clinic: var(--p-blue-700);     --area-clinic-strong: var(--p-blue-800);     --area-clinic-soft: var(--p-blue-50);     --area-clinic-tint: var(--p-blue-100);
-  --area-doctor: var(--p-clay-700);     --area-doctor-strong: var(--p-clay-800);     --area-doctor-soft: var(--p-clay-50);     --area-doctor-tint: var(--p-clay-100);
+  /* An icon circle on a brand fill. */
+  --brand-ink-veil: rgb(255 255 255 / 0.18);
 
   /* ── Status (always shown with an icon and words, never colour alone). ── */
-  --ok: #1a7343;     --ok-soft: #e5f3eb;     --ok-line: #b9dcc8;
-  --warn: #7a4f00;   --warn-soft: #fff1d0;   --warn-line: #f0d79a;
-  --danger: #b42318; --danger-soft: #fdeceb; --danger-line: #f3c2bd;
-  --info: #1d5fb8;   --info-soft: #e7f0fc;   --info-line: #bcd3f3;
-  --neutral: #4a5360; --neutral-soft: #eeebe5;
-  --focus: #1f6feb;
+  --ok: var(--p-green-700);     --ok-soft: var(--p-green-50);     --ok-line: var(--p-green-200);
+  --warn: var(--p-amber-800);   --warn-soft: var(--p-amber-50);   --warn-line: var(--p-amber-200);
+  --danger: var(--p-red-700);   --danger-soft: var(--p-red-50);   --danger-line: var(--p-red-200);
+  --info: var(--p-blue-700);    --info-soft: var(--p-blue-50);    --info-line: var(--p-blue-200);
+  --neutral: var(--p-slate-600); --neutral-soft: var(--p-sand-150);
+  /* WQ60b: a focus ring that shows on any fill: ink, with a white halo between it and the control. */
+  --focus: var(--p-ink-900);
+  --focus-halo: var(--p-white);
 
-  /* ── Friendly tile hues (an icon colour on its soft background; ≥ 5:1). ── */
-  --hue-sky: #0b5ea8;    --hue-sky-soft: #e3f0fb;
-  --hue-amber: #8a5300;  --hue-amber-soft: #fdf0d5;
-  --hue-rose: #a3214f;   --hue-rose-soft: #fce8ef;
-  --hue-green: #17703f;  --hue-green-soft: #e4f3e9;
-  --hue-violet: #5a35b8; --hue-violet-soft: #eeeafb;
+  /* ── Tile hues, chosen by the tile's action (`data-hue`): an icon colour on its soft background, ≥ 5:1. ── */
+  --hue-sky: var(--p-blue-700);       --hue-sky-soft: var(--p-blue-50);
+  --hue-amber: var(--p-amber-800);    --hue-amber-soft: var(--p-amber-50);
+  --hue-rose: var(--p-rose-700);      --hue-rose-soft: var(--p-rose-50);
+  --hue-green: var(--p-green-700);    --hue-green-soft: var(--p-green-50);
+  --hue-violet: var(--p-purple-800);  --hue-violet-soft: var(--p-purple-50);
 
   /* ── Charts (WQ61). A categorical palette from Okabe–Ito, darkened where needed so every series is ≥ 3:1 on white
      (WCAG 1.4.11) and the order stays distinguishable with the common colour-vision differences. Series are also told
@@ -67,9 +73,9 @@
   --chart-positive: var(--ok);
   --chart-negative: var(--danger);
   --chart-pending: var(--warn);
-  --chart-grid: var(--p-sand-200);
-  --chart-axis: var(--p-ink-600);
-  --chart-text: var(--p-ink-900);
+  --chart-grid: var(--line);
+  --chart-axis: var(--muted);
+  --chart-text: var(--ink);
   --chart-surface: var(--surface);
 
   /* ── Shape, space, depth ── */
@@ -81,36 +87,40 @@
   --shadow-2: 0 2px 4px rgb(28 36 48 / 0.05), 0 6px 16px rgb(28 36 48 / 0.08);
   --shadow-3: 0 4px 8px rgb(28 36 48 / 0.07), 0 12px 28px rgb(28 36 48 / 0.12);
   --tap: 44px;
-  --tap-lg: 48px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --space-7: 48px;
 
   /* ── Type ── */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
   --text-xs: 0.875rem;
   --text-sm: 0.9375rem;
   --text-md: 1rem;
-  --text-simple: 1.0625rem;
+  --text-simple: 1.0625rem; /* 17 px: the simple screens' floor */
   --text-lg: 1.25rem;
   --text-xl: 1.625rem;
-  --text-2xl: 2rem;
-  --weight-medium: 500;
-  --weight-bold: 700;
   --weight-heavy: 800;
 
   color-scheme: light;
 }
 
 /* WQ60: a workspace area recolours the brand (see Shell `data-area`). */
-[data-area='pharmacy'] { --brand: var(--area-pharmacy); --brand-strong: var(--area-pharmacy-strong); --brand-soft: var(--area-pharmacy-soft); --brand-tint: var(--area-pharmacy-tint); }
-[data-area='lab'] { --brand: var(--area-lab); --brand-strong: var(--area-lab-strong); --brand-soft: var(--area-lab-soft); --brand-tint: var(--area-lab-tint); }
-[data-area='clinic'] { --brand: var(--area-clinic); --brand-strong: var(--area-clinic-strong); --brand-soft: var(--area-clinic-soft); --brand-tint: var(--area-clinic-tint); }
-[data-area='doctor'] { --brand: var(--area-doctor); --brand-strong: var(--area-doctor-strong); --brand-soft: var(--area-doctor-soft); --brand-tint: var(--area-doctor-tint); }
+[data-area='pharmacy'] { --brand: var(--p-leaf-700); --brand-strong: var(--p-leaf-800); --brand-soft: var(--p-leaf-50); --brand-tint: var(--p-leaf-100); }
+[data-area='lab'] { --brand: var(--p-purple-700); --brand-strong: var(--p-purple-800); --brand-soft: var(--p-purple-50); --brand-tint: var(--p-purple-100); }
+[data-area='clinic'] { --brand: var(--p-ocean-700); --brand-strong: var(--p-ocean-800); --brand-soft: var(--p-ocean-50); --brand-tint: var(--p-ocean-100); }
+[data-area='doctor'] { --brand: var(--p-indigo-700); --brand-strong: var(--p-indigo-800); --brand-soft: var(--p-indigo-50); --brand-tint: var(--p-indigo-100); }
+
+/* WQ60b: a tile's colour follows its action (`data-hue` from the tile list), wherever the tile is: the same action is
+   the same colour on every home. `area` is the area's own colour (the main tile). Doubled so it outranks a tile's own default. */
+[data-hue][data-hue='area'] { --tile-ink: var(--brand-strong); --tile-soft: var(--brand-soft); }
+[data-hue][data-hue='sky'] { --tile-ink: var(--hue-sky); --tile-soft: var(--hue-sky-soft); }
+[data-hue][data-hue='amber'] { --tile-ink: var(--hue-amber); --tile-soft: var(--hue-amber-soft); }
+[data-hue][data-hue='rose'] { --tile-ink: var(--hue-rose); --tile-soft: var(--hue-rose-soft); }
+[data-hue][data-hue='green'] { --tile-ink: var(--hue-green); --tile-soft: var(--hue-green-soft); }
+[data-hue][data-hue='violet'] { --tile-ink: var(--hue-violet); --tile-soft: var(--hue-violet-soft); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -127,7 +137,7 @@ h1, h2, h3 { line-height: 1.25; margin: 0; letter-spacing: -0.01em; text-wrap: b
 a { color: var(--brand-strong); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 ::selection { background: var(--brand-tint); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); }
 input, textarea { caret-color: var(--brand); }
 [hidden] { display: none !important; }
 
@@ -146,10 +156,12 @@ input, textarea { caret-color: var(--brand); }
   text-decoration: none;
   transition: background-color 120ms ease-out, border-color 120ms ease-out, box-shadow 120ms ease-out;
 }
-.j-btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+/* WQ60b: disabled is a solid muted look (text ≥ 6:1, edge ≥ 3:1), not a faded one. */
+.j-btn[disabled], .j-btn[disabled]:hover { background: var(--neutral-soft); color: var(--neutral); border-color: var(--line-strong); box-shadow: none; cursor: not-allowed; }
+.j-btn--ghost[disabled], .j-btn--ghost[disabled]:hover { background: transparent; border-color: transparent; color: var(--muted); }
 .j-btn--primary { background: var(--brand); color: var(--brand-ink); box-shadow: var(--shadow-1); }
 .j-btn--primary:not([disabled]):hover { background: var(--brand-strong); }
-.j-btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-1); }
+.j-btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-1); }
 .j-btn--secondary:not([disabled]):hover { border-color: var(--brand); background: var(--brand-soft); }
 .j-btn--danger { background: var(--danger); color: #fff; }
 .j-btn--ghost { background: transparent; color: var(--brand-strong); }
@@ -214,8 +226,8 @@ input, textarea { caret-color: var(--brand); }
 
 .j-mark { flex: none; display: block; }
 .j-mark__tile { fill: var(--brand); }
-.j-mark__line { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.j-mark__dot { fill: #fff; }
+.j-mark__line { fill: none; stroke: var(--brand-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.j-mark__dot { fill: var(--brand-ink); }
 
 .j-sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;

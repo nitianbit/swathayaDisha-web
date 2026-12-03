@@ -96,11 +96,11 @@ export function SummaryCards({ summary }: { summary: FinanceSummary }) {
   return (
     <>
       <dl className="fin-cards" aria-label={t('summary.label')}>
-        <div className="fin-card fin-card--main"><dt>{summary.balanceMinor < 0 ? t('summary.balanceOwed') : t('summary.balanceDue')}</dt><dd><Signed minor={summary.balanceMinor} /></dd></div>
-        <div className="fin-card"><dt>{t('summary.earned')}</dt><dd>{money(totals.earnedMinor)}</dd></div>
-        <div className="fin-card"><dt>{t('summary.reversed')}</dt><dd>{money(totals.reversedMinor)}</dd></div>
-        <div className="fin-card"><dt>{t('summary.paidOut')}</dt><dd>{money(totals.paidOutMinor)}</dd></div>
-        <div className="fin-card"><dt>{t('summary.adjustments')}</dt><dd><Signed minor={totals.adjustedMinor} /></dd></div>
+        <div className="fin-card fin-card--main" data-hue="area"><dt>{summary.balanceMinor < 0 ? t('summary.balanceOwed') : t('summary.balanceDue')}</dt><dd><Signed minor={summary.balanceMinor} /></dd></div>
+        <div className="fin-card" data-hue="green"><dt>{t('summary.earned')}</dt><dd>{money(totals.earnedMinor)}</dd></div>
+        <div className="fin-card" data-hue="rose"><dt>{t('summary.reversed')}</dt><dd>{money(totals.reversedMinor)}</dd></div>
+        <div className="fin-card" data-hue="sky"><dt>{t('summary.paidOut')}</dt><dd>{money(totals.paidOutMinor)}</dd></div>
+        <div className="fin-card" data-hue="amber"><dt>{t('summary.adjustments')}</dt><dd><Signed minor={totals.adjustedMinor} /></dd></div>
       </dl>
       <p className="ws-muted">
         {last ? t('summary.lastPayout', { amount: money(last.amountMinor), date: formatDate(last.paidOn), reference: last.reference, destination: last.destination?.label ?? '' })

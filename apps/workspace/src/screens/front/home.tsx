@@ -110,8 +110,8 @@ export function FrontDeskHome({ desk }: { desk: FrontDesk }) {
 export function BigActions({ desk }: { desk: FrontDesk }) {
   return (
     <nav className="big-actions" aria-label={t('big.label')}>
-      {desk.big.map(({ to, label, Icon }, i) => (
-        <Link key={to} className={i === 0 ? 'big-action big-action--main' : 'big-action'} to={to}>
+      {desk.big.map(({ to, label, Icon, hue }, i) => (
+        <Link key={to} className={i === 0 ? 'big-action big-action--main' : 'big-action'} data-hue={hue} to={to}>
           {/* WQ60: a coloured tile: the icon large in its own circle, then the label. */}
           <span className="big-action__icon"><Icon size={30} aria-hidden="true" /></span>{label}
         </Link>
@@ -131,7 +131,8 @@ export function MoneyLine({ day, date }: { day: TodayAnswer; date: string }) {
   const due = day.totals.unpaidMinor;
   const DueIcon = due > 0 ? Clock : CircleCheck;
   return (
-    <section className="money-line" aria-label={t('money.label')}>
+    // WQ60b: the panel is plain, and amber while money is still to collect.
+    <section className={due > 0 ? 'money-line money-line--due' : 'money-line'} aria-label={t('money.label')}>
       <p className="money-main"><HandCoins className="money-main__icon" size={28} aria-hidden="true" />{date === istToday() ? t('money.collectedToday', { amount: collected }) : t('money.collectedOn', { date: formatDay(date), amount: collected })}</p>
       {/* WQ61: the split as a thin bar; each method's chip below is its legend (its icon in the method's chart colour). */}
       <MoneySplit parts={parts} />
@@ -359,7 +360,7 @@ export function Register({ items, date, desk, unbilled }: { items: readonly Toda
                 : (i.kind === 'lab_booking' || i.kind === 'appointment') && i.status === 'no_show' ? <Badge tone="neutral" icon={UserX}>{t('register.noShow')}</Badge>
                 : (i.kind === 'bill' ? i.status : bill?.status) === 'partly_paid' && !i.paid ? <Badge tone="warn" icon={CircleDashed}>{t('register.partPaid')}</Badge>
                 : i.paid ? paidBadge(i.method ?? bill?.method)
-                : isDeskRow(i) ? (unbilled?.includes(i.id) ? <Badge tone="info" icon={ReceiptText}>{t('register.noBill')}</Badge>
+                : isDeskRow(i) ? (unbilled?.includes(i.id) ? <Badge tone="warn" icon={ReceiptText}>{t('register.noBill')}</Badge>
                   : <Badge tone="warn" icon={Clock}>{bill ? t('register.billUnpaid') : t('register.onBill')}</Badge>)
                 : <Badge tone="warn" icon={Clock}>{t('register.unpaid')}</Badge>}
               {i.paidToday && i.madeOn && i.madeOn !== date && <span className="register-note">{t('register.paidTodayMade', { date: formatDay(i.madeOn) })}</span>}

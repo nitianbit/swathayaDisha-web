@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { PharmacyFinance, ReferralBlock, WithdrawalsBlock } from '@jansetu/api';
 import { formatPaise } from '@jansetu/i18n';
-import { formatDateTime } from '@jansetu/ui';
+import { formatDateTime, type TileHue } from '@jansetu/ui';
 import { t } from '../../i18n/finance/index.ts';
 
 /**
@@ -14,15 +14,17 @@ export function FinanceTiles({ children }: { children: ReactNode }) {
   return <dl className="fin-cards" aria-label={t('tiles.label')}>{children}</dl>;
 }
 
-function Tile({ title, value, main = false, children }: { title: string; value: ReactNode; main?: boolean; children?: ReactNode }) {
+function Tile({ title, value, main = false, hue, children }: { title: string; value: ReactNode; main?: boolean; hue?: TileHue; children?: ReactNode }) {
   return (
-    <div className={main ? 'fin-card fin-card--main' : 'fin-card'}>
+    <div className={main ? 'fin-card fin-card--main' : 'fin-card'} data-hue={main ? 'area' : hue}>
       <dt>{title}</dt>
       <dd>{value}</dd>
       {children}
     </div>
   );
 }
+/** WQ60b: each tile's colour by what the money is (tokens.css `[data-hue]`). */
+const TILE_HUE = { card: 'sky', referral: 'green', withdrawals: 'sky' } as const satisfies Record<string, TileHue>;
 const Sub = ({ children }: { children: ReactNode }) => <dd className="fin-sub">{children}</dd>;
 const sumLater = (w: PharmacyFinance['wallet']) => w.availableLater.reduce((a, l) => a + l.amountMinor, 0);
 
@@ -42,7 +44,7 @@ export function WalletTile({ wallet }: { wallet: PharmacyFinance['wallet'] }) {
 /** Card money: the card top-ups not spent yet (withdrawable now and later). */
 export function CardMoneyTile({ wallet }: { wallet: PharmacyFinance['wallet'] }) {
   return (
-    <Tile title={t('tiles.card')} value={formatPaise(wallet.withdrawableNowMinor + sumLater(wallet))}>
+    <Tile hue={TILE_HUE.card} title={t('tiles.card')} value={formatPaise(wallet.withdrawableNowMinor + sumLater(wallet))}>
       <Sub>{t('tiles.cardText')}</Sub>
     </Tile>
   );
@@ -53,7 +55,7 @@ export function ReferralTile({ referral, link }: { referral: ReferralBlock; link
   // WQ48b: what the lines above do not explain (adjustments, or a set-off an older server does not name): said, so the sum holds.
   const other = referral.dueMinor - (referral.earnedMinor - referral.paidMinor - (referral.setOffMinor ?? 0));
   return (
-    <Tile title={t('tiles.referral')} value={formatPaise(referral.earnedMinor)}>
+    <Tile hue={TILE_HUE.referral} title={t('tiles.referral')} value={formatPaise(referral.earnedMinor)}>
       <Sub>{t('tiles.referralPaid', { amount: formatPaise(referral.paidMinor) })}</Sub>
       {(referral.setOffMinor ?? 0) > 0 && <Sub>{t('tiles.referralSetOff', { amount: formatPaise(referral.setOffMinor!) })}</Sub>}
       {Number.isSafeInteger(other) && other !== 0 && <Sub>{t('tiles.referralOther', { amount: formatPaise(other) })}</Sub>}
@@ -66,9 +68,9 @@ export function ReferralTile({ referral, link }: { referral: ReferralBlock; link
 
 /** Withdrawals waiting for Jansetu, and the last one paid. */
 export function WithdrawalsTile({ withdrawals }: { withdrawals: WithdrawalsBlock }) {
-  if (!withdrawals.enabled && withdrawals.openCount === 0) return <Tile title={t('tiles.withdrawals')} value={t('tiles.withdrawalsOff')} />;
+  if (!withdrawals.enabled && withdrawals.openCount === 0) return <Tile hue={TILE_HUE.withdrawals} title={t('tiles.withdrawals')} value={t('tiles.withdrawalsOff')} />;
   return (
-    <Tile title={t('tiles.withdrawals')} value={t('tiles.waiting', { count: withdrawals.openCount })}>
+    <Tile hue={TILE_HUE.withdrawals} title={t('tiles.withdrawals')} value={t('tiles.waiting', { count: withdrawals.openCount })}>
       <Sub>{withdrawals.lastPaidAt ? t('tiles.lastPaid', { date: formatDateTime(withdrawals.lastPaidAt) }) : t('tiles.nonePaid')}</Sub>
     </Tile>
   );

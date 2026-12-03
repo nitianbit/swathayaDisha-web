@@ -19,7 +19,8 @@
 .ws-brand { display: flex; align-items: center; gap: 10px; font-weight: var(--weight-heavy); font-size: var(--text-lg); color: var(--ink); padding: 0 var(--space-2); }
 .ws-brand-name { display: grid; line-height: 1.15; }
 .ws-brand-name span { font-weight: 500; color: var(--muted); font-size: var(--text-sm); }
-.ws-side nav { flex: 1; overflow-y: auto; display: grid; align-content: start; gap: var(--space-3); }
+/* WQ60b: 4 px inside, so the focus ring of the first and last items is never cut off. */
+.ws-side nav { flex: 1; overflow-y: auto; display: grid; align-content: start; gap: var(--space-3); padding: 4px; }
 .ws-nav-group { display: grid; gap: 2px; }
 .ws-nav-section { font-size: var(--text-xs); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: var(--space-2); }
 .ws-nav-link {
@@ -136,13 +137,15 @@
   /* A wide table scrolls inside its own box: no page is wider than the phone (WQ54b). */
   .ws-main, .rx-form, .ws-section { grid-template-columns: minmax(0, 1fr); }
   .ws-main { padding: var(--space-4); }
+  /* WQ60b: 17 px at phone width. */
+  .ws-page-sub { font-size: var(--text-simple); }
   /* WQ54c/WQ54d: one row at 390 px: the short brand, then Home and Menu, each an icon with a short word under it. */
   .ws-side { flex-wrap: nowrap; padding-top: var(--space-2); padding-bottom: var(--space-2); }
   .ws-side:has(.ws-menu--open) { flex-wrap: wrap; }
   .ws-brand-name span { display: none; }
   .ws-phone-bar { display: flex; gap: var(--space-2); }
   .ws-more, .ws-phone-home { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 60px;
-    min-height: 56px; padding: var(--space-1) var(--space-2); font-size: 0.8125rem; font-weight: 600; line-height: 1.1; text-decoration: none;
+    min-height: 56px; padding: var(--space-1) var(--space-2); font-size: var(--text-simple); font-weight: 600; line-height: 1.1; text-decoration: none;
     border: 1px solid var(--brand-tint); border-radius: var(--radius); background: var(--brand-soft); color: var(--brand-strong); }
   .ws-menu { display: none; width: 100%; }
   .ws-menu--open { display: grid; gap: var(--space-4); }

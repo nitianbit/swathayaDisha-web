@@ -33,20 +33,21 @@ export function HomeScreen() {
       )}
       {/* WQ28: a doctor asks to see past records: Allow or Deny here. */}
       <RecordsRequestsCard />
+      {/* WQ60b: each tile its action's colour (tokens.css `[data-hue]`): money is rose, bookings amber, as in the workspace. */}
       <ul className="tiles">
-        <li><Link to="/consult" className="tile"><Video aria-hidden="true" /><span>{t('common.consultNow')}</span></Link></li>
-        <li><Link to="/doctors" className="tile"><Stethoscope aria-hidden="true" /><span>{t('common.bookDoctor')}</span></Link></li>
-        <li><Link to="/labs" className="tile"><FlaskConical aria-hidden="true" /><span>{t('common.labTests')}</span></Link></li>
-        <li><Link to="/pharmacy" className="tile"><Pill aria-hidden="true" /><span>{t('common.orderMedicines')}</span></Link></li>
-        <li><Link to="/bookings" className="tile"><CalendarDays aria-hidden="true" /><span>{t('common.myBookings')}</span></Link></li>
+        <li><Link to="/consult" className="tile" data-hue="area"><Video aria-hidden="true" /><span>{t('common.consultNow')}</span></Link></li>
+        <li><Link to="/doctors" className="tile" data-hue="sky"><Stethoscope aria-hidden="true" /><span>{t('common.bookDoctor')}</span></Link></li>
+        <li><Link to="/labs" className="tile" data-hue="violet"><FlaskConical aria-hidden="true" /><span>{t('common.labTests')}</span></Link></li>
+        <li><Link to="/pharmacy" className="tile" data-hue="green"><Pill aria-hidden="true" /><span>{t('common.orderMedicines')}</span></Link></li>
+        <li><Link to="/bookings" className="tile" data-hue="amber"><CalendarDays aria-hidden="true" /><span>{t('common.myBookings')}</span></Link></li>
         <li>
-          <Link to="/wallet" className="tile">
+          <Link to="/wallet" className="tile" data-hue="rose">
             <Wallet aria-hidden="true" />
             <span>{t('nav.wallet')}{wallet.data ? <strong className="tile-value">{formatRupees(wallet.data.balance)}</strong> : null}</span>
           </Link>
         </li>
-        <li><Link to="/bills" className="tile"><ReceiptText aria-hidden="true" /><span>{t('home.bills')}</span></Link></li>
-        <li><Link to="/profile/family" className="tile"><Users aria-hidden="true" /><span>{t('family.title')}</span></Link></li>
+        <li><Link to="/bills" className="tile" data-hue="rose"><ReceiptText aria-hidden="true" /><span>{t('home.bills')}</span></Link></li>
+        <li><Link to="/profile/family" className="tile" data-hue="sky"><Users aria-hidden="true" /><span>{t('family.title')}</span></Link></li>
       </ul>
     </>
   );

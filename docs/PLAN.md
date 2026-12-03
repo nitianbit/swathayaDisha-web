@@ -2875,6 +2875,37 @@ its Switch line (none; each + New choice keeps its own page's switch). The menu 
 that nothing is chosen for you. Word and PDF rebuilt in `~/Desktop/SwasthaDisha/Jansetu-user-guides` with
 `docs/guides/md2html.py` and `soffice` (as WQ53).
 
+## WQ60b review fixes to the redesign (2026-12-03, branch `wq60b/review-fixes` from `wq61/charts` 9475ab4)
+
+Looks only: no logic, wording or order changed.
+
+- **Waiting lines:** a line that is not a link is plain text, not a pill. "Now" items use the area colour (red stays
+  for errors). A walk-in without a bill is amber in both the strip and the register.
+- **Customer lists:** no clipping; the first and last rows take the rounding, and a row's focus ring is drawn inside.
+- **Area colours** are kept apart from the status colours: pharmacy leaf (85°), lab purple (268°), clinic ocean (192°),
+  doctor indigo (236°). White on each is ≥ 5.4:1.
+- **Focus and edges:**
+  - the focus ring is ink with a white halo, so it shows on any fill;
+  - the side menu has 4 px inside, so a ring is never cut off;
+  - secondary buttons and the doctor's filter chips use `--line-strong`;
+  - a disabled button is solid muted (text 6.5:1, edge ≥ 3:1).
+- **One icon per tone:** a badge's warn is a triangle and its danger a circled !, the same as `Alert`. Cancelled is
+  neutral with its own X.
+- **Tile colour by action** (`data-hue`, one shared rule in tokens.css): + New area, Find sky, Today and bookings
+  amber, bills and money rose, Sell violet. This applies to the customer tiles and the finance and wallet tiles too
+  (balance area, earned green, paid out sky, reversed rose, owed and adjustments amber).
+- **17 px at phone width:** badges, field labels and hints in `.simple`, the page sub-title, the phone Home/Menu labels,
+  the customer tab labels, and the doctor's appointment list.
+- **Money panel:** plain, and amber while "To collect" is above ₹0. Payment chips sit two to a row at 390 px.
+- **Tokens:**
+  - status and hue tokens point at the primitive layer;
+  - near-duplicates are merged (sky = info blue, amber = warn, green = ok, violet = lab purple);
+  - unused tokens are gone (`--accent`, `--canvas-strong`, `--tap-lg`, `--space-7`, `--text-2xl`, two weights), but
+    `--chart-*` is kept;
+  - no raw colours outside the primitives (`--brand-ink-veil` for the icon circle on a fill).
+- **Also removed:** the unused `.earn-sum` rules.
+- **Screenshots** before and after are in `/tmp/wq60b-shots`. WQ60's `/tmp/wq60-shots` was lost when /tmp was cleared.
+
 ## WQ60 visual redesign: colour, icons, tiles (2026-11-28, branch `wq60/visual-redesign` from web stage 0a54db1)
 
 The owner's word: "make them colourful… icons, more attractive… don't change the simple screens idea". Looks only: no
@@ -3487,6 +3518,7 @@ rounded data ends, hairline grid; text in text inks; every number also as text; 
 
 | Date | Packet | Checks |
 |---|---|---|
+| 2026-12-03 | WQ60b review fixes to the redesign | typecheck clean; Vitest 549/549 (literal scan included); the Impeccable detector found nothing. Full workspace run through pw-slot: 1250 passed, 9 skipped, and 1 failure (clinic-desk:1282, the known load-timing one), which passed 6/6 when rerun. Full customer run: 282 passed. Before and after screenshots are in /tmp/wq60b-shots. |
 | 2026-11-28 | WQ60 visual redesign | typecheck clean; Vitest 549/549 (literal scan included); the Impeccable detector found nothing in the changed files. Full workspace run through pw-slot: 1244 passed, 9 skipped, and 1 tablet timeout (records-access:158), which passed 4/4 when rerun alone. Full customer run: 282 passed. Before and after screenshots of the five homes at 390 px and desktop are in /tmp/wq60-shots. |
 | 2026-11-27 | WQ58b exempt follow-ups | typecheck clean; Vitest 549/549. The WQ58/WQ58b tests passed 18/18 (3 repeats, both projects). partner-invoices, clinic-home, clinic-desk and doctor-dashboard through pw-slot: 182 passed, 4 skipped. The lost-name report was traced to a substring label match on the bills list's search (a test race), not a form reset. |
 | 2026-11-27 | WQ58 GST-exempt consultations (r42) | typecheck clean; Vitest 549/549 (new r42 preview test). Related specs (partner-invoices, clinic-home, clinic-desk, doctor-dashboard) gave 175 passes; 3 load-timing failures passed when rerun three times with 2 workers. Customer bills 12/12. Full workspace run through pw-slot: 1241 passed, 9 skipped. Full customer run: 282 passed. New e2e: a mixed clinic bill in both apps (Exempt (SAC 9993), Exempt value, no ₹0 row); the exempt toggle; a rate above 0 sends taxable; EXEMPT_RATE_NOT_ZERO in plain words; a changed treatment refused as a price change. |

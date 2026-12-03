@@ -194,9 +194,9 @@ export function Balance({ w, owner }: { w: PharmacyWallet | null; owner: WalletO
   return (
     <>
       <dl className="fin-cards" aria-label={t('adminWallet.cards')}>
-        <div className="fin-card fin-card--main"><dt>{t('adminWallet.moneyIn')}</dt><dd>{formatRupees(walletBalancePaise(w) / 100)}</dd></div>
-        {owed > 0 && <div className="fin-card"><dt>{t('adminWallet.owed')}</dt><dd>{formatRupees(owed / 100)}</dd></div>}
-        {owner !== 'pharmacy' && <div className="fin-card"><dt>{t('adminWallet.cardMoney')}</dt><dd>{formatRupees(Number(w.withdrawableMinor ?? 0) / 100)}</dd></div>}
+        <div className="fin-card fin-card--main" data-hue="area"><dt>{t('adminWallet.moneyIn')}</dt><dd>{formatRupees(walletBalancePaise(w) / 100)}</dd></div>
+        {owed > 0 && <div className="fin-card" data-hue="amber"><dt>{t('adminWallet.owed')}</dt><dd>{formatRupees(owed / 100)}</dd></div>}
+        {owner !== 'pharmacy' && <div className="fin-card" data-hue="sky"><dt>{t('adminWallet.cardMoney')}</dt><dd>{formatRupees(Number(w.withdrawableMinor ?? 0) / 100)}</dd></div>}
       </dl>
       {state === 'owing' && <Alert tone="warn">{t('adminWallet.owing', { amount: formatRupees(owed / 100) })}</Alert>}
       {state !== 'owing' && w.frozen === true && (

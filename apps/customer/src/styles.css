@@ -21,7 +21,8 @@ body { background: var(--canvas); }
 }
 .app-tab {
   min-height: 60px; display: grid; justify-items: center; align-content: center; gap: 2px;
-  color: var(--muted); text-decoration: none; font-size: var(--text-sm);
+  color: var(--muted); text-decoration: none; font-size: var(--text-simple); line-height: 1.15; text-align: center; overflow-wrap: anywhere;
+  padding: 0 3px; letter-spacing: -0.02em;
 }
 .app-tab svg { padding: 3px 14px; width: 52px; height: 30px; border-radius: var(--radius-pill); box-sizing: border-box; }
 /* WQ60: the active tab's icon sits in a brand pill (with the bolder word: never colour alone). */
@@ -41,23 +42,22 @@ body { background: var(--canvas); }
 .card h2, section > h2 { font-size: var(--text-lg); margin: 0; }
 
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
-/* WQ60: coloured tiles: each a friendly hue, its icon large in a white circle, the label in ink (every pair ≥ 5:1). */
+/* WQ60: coloured tiles: each its action's hue (WQ60b `data-hue`), its icon large in a white circle, the label in ink (every pair ≥ 5:1). */
 .tile {
   --tile-ink: var(--brand-strong); --tile-soft: var(--brand-soft);
   display: grid; gap: var(--space-3); align-content: center; min-height: 112px; padding: var(--space-4);
   background: var(--tile-soft); border: 2px solid transparent; border-radius: var(--radius-lg); box-shadow: var(--shadow-1);
   color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--text-simple); line-height: 1.25;
 }
-.tiles > li:nth-child(5n + 2) .tile { --tile-ink: var(--hue-sky); --tile-soft: var(--hue-sky-soft); }
-.tiles > li:nth-child(5n + 3) .tile { --tile-ink: var(--hue-violet); --tile-soft: var(--hue-violet-soft); }
-.tiles > li:nth-child(5n + 4) .tile { --tile-ink: var(--hue-green); --tile-soft: var(--hue-green-soft); }
-.tiles > li:nth-child(5n + 5) .tile { --tile-ink: var(--hue-amber); --tile-soft: var(--hue-amber-soft); }
-.tiles > li:nth-child(5n + 6) .tile { --tile-ink: var(--hue-rose); --tile-soft: var(--hue-rose-soft); }
 .tile > svg { width: 52px; height: 52px; padding: 13px; border-radius: var(--radius-pill); background: var(--surface); color: var(--tile-ink); box-shadow: var(--shadow-1); }
 .tile:hover, .tile:focus-visible { border-color: var(--tile-ink); }
 .tile-value { display: block; font-size: var(--text-lg); color: var(--tile-ink); font-variant-numeric: tabular-nums; }
 
-.list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+.list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
+/* WQ60b: the first and last rows take the list's rounding (no overflow clipping, so a row's focus ring shows; drawn inside). */
+.list > li:first-child, .list > li:first-child > .link-row { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+.list > li:last-child, .list > li:last-child > .link-row { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
+.list .link-row:focus-visible { outline-offset: -3px; box-shadow: none; }
 .list > li + li { border-top: 1px solid var(--line); }
 .list-row { display: grid; gap: 2px; padding: var(--space-3) var(--space-4); }
 .link-row { color: var(--ink); text-decoration: none; min-height: var(--tap); }

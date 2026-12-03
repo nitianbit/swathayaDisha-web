@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes } from 'react';
-import { CircleAlert, CircleCheck, CircleX, Inbox, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { CircleAlert, CircleCheck, Inbox, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { t } from './i18n/index.ts';
 
 /** The shared UI words (`packages/ui/src/i18n/en.ts` lists them): Back, Cancel, Try again, Loading… */
@@ -72,8 +72,12 @@ export function Alert({ tone = 'error', children }: { tone?: 'error' | 'ok' | 'w
 
 export type BadgeTone = 'warn' | 'danger' | 'ok' | 'info' | 'neutral';
 
+/** WQ60b: a tile's colour by its action (tokens.css `[data-hue]`); `area` is the area's own colour. */
+export type TileHue = 'area' | 'sky' | 'amber' | 'rose' | 'green' | 'violet';
+
 /** WQ60: each tone's usual icon (a badge may name a more exact one: Paid, To collect, Cancelled…). */
-const BADGE_ICON: Partial<Record<BadgeTone, LucideIcon>> = { ok: CircleCheck, warn: CircleAlert, danger: CircleX, info: Info };
+/** WQ60b: one icon per tone, the same as `Alert`'s (warn a triangle, danger a circled !). */
+const BADGE_ICON: Partial<Record<BadgeTone, LucideIcon>> = { ok: CircleCheck, warn: TriangleAlert, danger: CircleAlert, info: Info };
 
 /** WQ60: a status badge: its colour and an icon (`icon`, from lucide; else the tone's) with its words. */
 export function Badge({ tone, icon, children }: { tone?: BadgeTone; icon?: LucideIcon; children: ReactNode }) {

@@ -100,11 +100,11 @@ export function WalletBalance({ wallet, cardMoney = false }: { wallet: UseQueryR
         : (
           <>
             <dl className="fin-cards" aria-label={t('common.wallet')}>
-              <div className="fin-card fin-card--main"><dt>{t('wallet.moneyInYourWallet')}</dt><dd>{formatRupees(walletBalancePaise(wallet.data) / 100)}</dd></div>
+              <div className="fin-card fin-card--main" data-hue="area"><dt>{t('wallet.moneyInYourWallet')}</dt><dd>{formatRupees(walletBalancePaise(wallet.data) / 100)}</dd></div>
               {Number(wallet.data?.receivableMinor ?? 0) > 0 && (
-                <div className="fin-card"><dt>{t('wallet.owedToJansetu')}</dt><dd>{formatRupees(Number(wallet.data?.receivableMinor) / 100)}</dd></div>
+                <div className="fin-card" data-hue="amber"><dt>{t('wallet.owedToJansetu')}</dt><dd>{formatRupees(Number(wallet.data?.receivableMinor) / 100)}</dd></div>
               )}
-              {cardMoney && <div className="fin-card"><dt>{t('wallet.cardMoney')}</dt><dd>{formatRupees(Number(wallet.data?.withdrawableMinor ?? 0) / 100)}</dd></div>}
+              {cardMoney && <div className="fin-card" data-hue="sky"><dt>{t('wallet.cardMoney')}</dt><dd>{formatRupees(Number(wallet.data?.withdrawableMinor ?? 0) / 100)}</dd></div>}
             </dl>
             {hold && <Alert tone="warn">{hold}</Alert>}
           </>
