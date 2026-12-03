@@ -123,6 +123,8 @@ async function mockBackend(page: Page, o: { owner?: boolean; nonSolo?: boolean; 
       const appointment = b.rows.find((r) => r._id === p.split('/').pop());
       return appointment ? ok(route, { booking: appointment }) : fail(route, 404, 'BOOKING_NOT_FOUND', 'Booking not found');
     }
+    // WQ61b: this mock has no r43 range read (a bare 404): the 7-day chart reads each day (pharmacy-home tests the range read).
+    if (p === '/today/days') return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 404, message: 'Not found' }) });
     if (p === '/today' && method === 'GET') {
       const paid = b.bills.filter((x) => x.lifecycleState === 'paid');
       return ok(route, { date: DAY, items: register(), nextCursor: null,

@@ -3441,9 +3441,10 @@ rounded data ends, hairline grid; text in text inks; every number also as text; 
   ΔE 8.5 normal, 1.2 deutan); the 2px gap and the swatched figures beside the bar carry identity then (never colour alone).
 - **Last 7 days** on each Today page (pharmacy, lab, clinic, doctor): one series of columns (≤ 24px, one colour; the day shown
   and the largest labelled at the cap, rounded rupees; every day's exact figure and count in its tooltip, its accessible name
-  and "Show as a table"). A desk's money collected; a doctor's earnings (`earnedMinor`). **Cost:** no range read exists, so
-  it reads `GET …/today?date=&limit=1` for each of the 7 days (7 small reads on a first visit; the 6 earlier days cached for a
-  minute, the day shown read again on each visit). A server range read would make it one call.
+  and "Show as a table"). A desk's money collected; a doctor's earnings (`earnedMinor`). **Cost (WQ61b, r43):** one read,
+  `GET …/today/days?from&to` (each day's totals, the same as its own `/today`; no-store), on every visit of Today. On a server
+  without it (a bare 404) the chart falls back to `GET …/today?date=&limit=1` for each of the 7 days (the 6 earlier days
+  cached for a minute).
 - **Doctor earnings by source**: ranked horizontal bars (largest first, one colour) with each part's figure and count as
   text, under the existing chips (from `breakdown=1`).
 - **Waiting work**: WQ60's icons and urgency already mark each line (the words stay); no chart: it adds nothing to a few counts.

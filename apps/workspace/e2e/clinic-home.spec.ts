@@ -128,6 +128,8 @@ async function mockBackend(page: Page, me: Me = owner, opts: { regular?: boolean
     }
 
     // ── r40: Today (the lab's shapes; a desk appointment's money is on its bill) ──
+    // WQ61b: this mock has no r43 range read (a bare 404): the 7-day chart reads each day (pharmacy-home tests the range read).
+    if (sub === '/today/days') return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 404, message: 'Not found' }) });
     if (sub === '/today' && method === 'GET') {
       if (b.todayForbidden) return fail(route, 403, 'FORBIDDEN', 'You do not have permission');
       const money = b.register.filter((r) => r.kind === 'bill');

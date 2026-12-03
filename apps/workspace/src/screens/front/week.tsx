@@ -1,5 +1,5 @@
-import { useQueries } from '@tanstack/react-query';
-import { addDays, type PaymentMethodKey, type TodayTotals } from '@jansetu/api';
+import { useQueries, useQuery } from '@tanstack/react-query';
+import { addDays, ApiError, type PaymentMethodKey, type TodayDayTotals } from '@jansetu/api';
 import { formatDateWith, formatPaise, formatPaiseWhole } from '@jansetu/i18n';
 import { chartColor, ChartSkeleton, ColumnChart, SegmentedBar } from '@jansetu/ui';
 import { t } from '../../i18n/home/index.ts';
@@ -32,28 +32,45 @@ const TICK: Intl.DateTimeFormatOptions = { weekday: 'short', timeZone: 'UTC' };
 const NAME: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' };
 const at = (d: string) => Date.parse(`${d}T00:00:00Z`);
 
+/** r43 is not on this server: the range route answers a bare 404 (no code), so the days are read one by one. */
+const noRangeRead = (err: unknown) => err instanceof ApiError && err.status === 404 && !err.code;
+
 /**
- * The seven days ending `date`: each day's own register read (the server has no range read), only its totals (one row a
- * page), cached for a minute (the day shown is always read again). A desk's money collected; a doctor's earnings.
+ * The seven days ending `date`, in one read (r43 `…/today/days`, each day's own totals, no-store); on a server without it,
+ * each day's register read (its totals, one row a page; cached for a minute, the day shown always read again). A desk's
+ * money collected; a doctor's earnings.
  */
-export function WeekChart({ desk, date }: { desk: FrontDesk; date: string }) {
+function useWeek(desk: FrontDesk, date: string) {
   const days = Array.from({ length: DAYS }, (_, i) => addDays(date, i - (DAYS - 1)));
+  const range = useQuery({ queryKey: [...todayKey(desk, date), 'days'], queryFn: () => desk.today.days({ from: days[0]!, to: date }), retry: false, staleTime: 0 });
+  const oneByOne = range.isError && noRangeRead(range.error);
   const qs = useQueries({
     queries: days.map((d) => ({
       queryKey: [...todayKey(desk, d), 'week'], queryFn: () => desk.today.today({ date: d, limit: 1 }),
-      staleTime: d === date ? 0 : 60_000,
+      staleTime: d === date ? 0 : 60_000, enabled: oneByOne,
     })),
   });
+  if (!oneByOne) {
+    const byDay = new Map((range.data ?? []).map((x) => [x.date, x]));
+    return { days, error: range.isError ? range.error : null, retry: () => void range.refetch(),
+      totals: range.data ? days.map((d) => byDay.get(d) ?? { date: d, collectedMinor: 0, count: 0, earnedMinor: 0 }) : null };
+  }
   const failed = qs.find((q) => q.isError);
-  if (failed) return <Failed error={failed.error} onRetry={() => qs.forEach((q) => { if (q.isError) void q.refetch(); })} />;
-  if (qs.some((q) => !q.data)) return <ChartSkeleton label={t('week.loading')} />;
+  return { days, error: failed?.error ?? null, retry: () => qs.forEach((q) => { if (q.isError) void q.refetch(); }),
+    totals: qs.every((q) => q.data) ? qs.map((q, i) => ({ date: days[i]!, ...q.data!.totals })) : null };
+}
+
+export function WeekChart({ desk, date }: { desk: FrontDesk; date: string }) {
+  const { days, error, retry, totals } = useWeek(desk, date);
+  if (error) return <Failed error={error} onRetry={retry} />;
+  if (!totals) return <ChartSkeleton label={t('week.loading')} />;
   const earned = desk.kind === 'doctor';
-  const amount = (x: TodayTotals) => (earned ? x.earnedMinor ?? 0 : x.collectedMinor);
+  const amount = (x: Pick<TodayDayTotals, 'collectedMinor' | 'earnedMinor'>) => (earned ? x.earnedMinor ?? 0 : x.collectedMinor);
   return (
     <ColumnChart title={earned ? t('week.earnedTitle') : t('week.title')} current={date} tableLabel={t('week.table')}
       headers={{ name: t('week.day'), value: earned ? t('week.earned') : t('week.collected'), detail: t('week.entries') }}
       columns={days.map((d, i) => {
-        const x = qs[i]!.data!.totals;
+        const x = totals[i]!;
         return { id: d, tick: formatDateWith(at(d), TICK), name: formatDateWith(at(d), NAME), value: Math.max(0, amount(x)), shown: formatPaise(amount(x)),
           cap: formatPaiseWhole(amount(x)), detail: t('week.count', { count: x.count }) };
       })} />

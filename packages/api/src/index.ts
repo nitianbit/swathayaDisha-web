@@ -283,8 +283,9 @@ export type { CounterPayment, SaleAnswer, SaleBody, SaleByKey, SaleCustomer, Sal
 // WQ54 (P1): the simple pharmacy home: the day's register and the pharmacy's to-dos (backend r37).
 export {
   bookingsWaiting, CLINIC_PENDING_KEYS, LAB_PENDING_KEYS, MAX_TODO_TEXT, moneyParts, PAYMENT_METHOD_KEYS, PENDING_KEYS, pendingCount, pharmacyTodayApi, TODAY_PAGE_MAX, TODAY_SEARCH_MAX,
-  TODAY_SEARCH_MIN, todayApi, todayLink, todayOf, todoText,
+  TODAY_SEARCH_MIN, todayApi, todayLink, todayOf, todoText, daysOf,
 } from './pharmacyToday.ts';
+export type { TodayDayTotals } from './pharmacyToday.ts';
 export type { ClinicPendingKey, LabPendingKey, PaymentMethodKey, PendingKey, TodayAnswer, TodayApi, TodayDesk, TodayItem, TodayKind, TodayLinkKind, TodayPending, TodayTotals, Todo, WhatParts } from './pharmacyToday.ts';
 // WQ56 (P2): the doctor's single dashboard (backend r39): one appointment list, his clinic and online bookings, the breakdown.
 export { DOCTOR_PENDING_KEYS } from './pharmacyToday.ts';

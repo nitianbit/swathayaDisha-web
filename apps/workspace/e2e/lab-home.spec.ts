@@ -93,6 +93,8 @@ async function mockBackend(page: Page, me: Me = owner): Promise<Backend> {
       const list = q.order === 'desc' ? [...rows].reverse() : rows;
       return { items: list.slice(0, Number(q.limit ?? 50)), nextCursor: null };
     };
+    // WQ61b: this mock has no r43 range read (a bare 404): the 7-day chart reads each day (pharmacy-home tests the range read).
+    if (sub === '/today/days') return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 404, message: 'Not found' }) });
     if (sub === '/today' && method === 'GET') {
       if (b.todayForbidden) return fail(route, 403, 'FORBIDDEN', 'You do not have permission');
       const q = Object.fromEntries(url.searchParams);
