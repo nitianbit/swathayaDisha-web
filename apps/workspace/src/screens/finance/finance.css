@@ -1,15 +1,14 @@
 /* WQ5 finance screens. Tokens only (packages/ui/src/tokens.css). */
 .fin-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-3); margin: 0; }
-/* WQ60: money tiles in soft colour: the main one in the area's colour, the others each a friendly hue. */
-.fin-card { --tile-ink: var(--hue-sky); --tile-soft: var(--hue-sky-soft);
-  border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--tile-soft); padding: var(--space-4); display: grid; gap: var(--space-1);
+/* WQ60: money tiles in soft colour; WQ60b by what the money is (`data-hue`): the balance in the area's colour, earned
+   green, paid out sky, reversed rose, owed and adjustments amber. One with no hue is a plain card. */
+.fin-card { --tile-ink: var(--muted); --tile-soft: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--tile-soft); padding: var(--space-4); display: grid; gap: var(--space-1);
   box-shadow: var(--shadow-1); }
-.fin-card:nth-child(4n + 3) { --tile-ink: var(--hue-amber); --tile-soft: var(--hue-amber-soft); }
-.fin-card:nth-child(4n + 4) { --tile-ink: var(--hue-violet); --tile-soft: var(--hue-violet-soft); }
-.fin-card:nth-child(4n + 5) { --tile-ink: var(--hue-rose); --tile-soft: var(--hue-rose-soft); }
+.fin-card[data-hue] { border-color: transparent; }
 .fin-card dt { color: var(--tile-ink); font-size: var(--text-sm); font-weight: 650; }
 .fin-card dd { margin: 0; font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
-.fin-card--main { --tile-ink: var(--brand-strong); --tile-soft: var(--brand-soft); border-color: var(--brand-tint); }
+.fin-card--main[data-hue] { border-color: var(--brand-tint); }
 .fin-card--main dd { font-size: var(--text-xl); }
 .fin-amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .j-table th.fin-amount { text-align: right; }

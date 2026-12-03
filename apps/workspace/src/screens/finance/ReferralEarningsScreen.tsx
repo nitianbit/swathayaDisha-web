@@ -64,9 +64,9 @@ function ReferralEarnings({ reader, queryKey, categories }: { reader: ReferralRe
           : (
             <>
               <dl className="fin-cards" aria-label={t('referralEarnings.referralEarnings')}>
-                <div className="fin-card fin-card--main"><dt>{t('referralEarnings.dueToYou')}</dt><dd><Signed minor={s.dueMinor} /></dd></div>
-                <div className="fin-card"><dt>{t('referralEarnings.earned')}</dt><dd>{formatPaise(s.earnedMinor)}</dd></div>
-                <div className="fin-card"><dt>{t('referralEarnings.paidToYou')}</dt><dd>{formatPaise(s.paidMinor)}</dd></div>
+                <div className="fin-card fin-card--main" data-hue="area"><dt>{t('referralEarnings.dueToYou')}</dt><dd><Signed minor={s.dueMinor} /></dd></div>
+                <div className="fin-card" data-hue="green"><dt>{t('referralEarnings.earned')}</dt><dd>{formatPaise(s.earnedMinor)}</dd></div>
+                <div className="fin-card" data-hue="sky"><dt>{t('referralEarnings.paidToYou')}</dt><dd>{formatPaise(s.paidMinor)}</dd></div>
               </dl>
               {!s.payoutsEnabled && <p>{t('referralEarnings.payoutsStartOnceJansetuSwitches')}</p>}
             </>

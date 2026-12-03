@@ -5,18 +5,17 @@
 .simple a.j-btn { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; }
 .big-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-3) 0 var(--space-5); }
 .big-actions--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* WQ60: coloured tiles. The first (the main one) in the area's colour; the others each a friendly hue: the icon large in
-   its circle, the label in ink. Every pair ≥ 5:1. */
+/* WQ60: coloured tiles. The first (the main one) in the area's colour; the others in their action's hue (WQ60b
+   `data-hue`, tokens.css): the icon large in its circle, the label in ink. Every pair ≥ 5:1. A tile with no hue (+ New's
+   choices) is a plain card with the brand's icon. */
 .big-action {
-  --tile-ink: var(--hue-sky); --tile-soft: var(--hue-sky-soft);
+  --tile-ink: var(--brand-strong); --tile-soft: var(--surface);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); text-align: center;
-  min-height: 132px; padding: var(--space-4) var(--space-3); border: 2px solid transparent; border-radius: var(--radius-lg);
+  min-height: 132px; padding: var(--space-4) var(--space-3); border: 2px solid var(--line); border-radius: var(--radius-lg);
   background: var(--tile-soft); color: var(--ink); text-decoration: none; font-weight: var(--weight-heavy); font-size: 1.25rem; line-height: 1.2;
   box-shadow: var(--shadow-1); transition: box-shadow 160ms ease-out, transform 160ms ease-out, border-color 160ms ease-out;
 }
-.big-action:nth-child(4n + 3) { --tile-ink: var(--hue-amber); --tile-soft: var(--hue-amber-soft); }
-.big-action:nth-child(4n + 4) { --tile-ink: var(--hue-rose); --tile-soft: var(--hue-rose-soft); }
-.big-action:nth-child(4n + 5) { --tile-ink: var(--hue-violet); --tile-soft: var(--hue-violet-soft); }
+.big-action[data-hue] { border-color: transparent; }
 .big-action__icon {
   display: grid; place-items: center; width: 60px; height: 60px; border-radius: var(--radius-pill);
   background: var(--surface); color: var(--tile-ink); box-shadow: var(--shadow-1);
@@ -24,11 +23,13 @@
 .big-action:hover { box-shadow: var(--shadow-3); transform: translateY(-2px); }
 .big-action:hover, .big-action:focus-visible { border-color: var(--tile-ink); }
 .big-action--main { --tile-ink: var(--brand); background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-.big-action--main .big-action__icon { background: rgb(255 255 255 / 0.18); color: var(--brand-ink); box-shadow: none; }
+.big-action--main .big-action__icon { background: var(--brand-ink-veil); color: var(--brand-ink); box-shadow: none; }
 .big-action--main:hover, .big-action--main:focus-visible { border-color: var(--brand-strong); background: var(--brand-strong); }
 /* The day's money: one big line, the methods that took money, and what is still to collect (warning colour when any). */
+/* WQ60b: plain (the canvas), amber while money is still to collect. */
 .money-line { margin: 0 0 var(--space-4); display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-4); border-radius: var(--radius-lg);
-  background: var(--ok-soft); border: 1px solid var(--ok-line); }
+  background: var(--canvas); border: 1px solid var(--line); }
+.money-line--due { background: var(--warn-soft); border-color: var(--warn-line); }
 .money-line p { margin: 0; }
 .money-main { display: flex; align-items: center; gap: var(--space-3); font-size: 1.625rem; font-weight: var(--weight-heavy); color: var(--ink);
   font-variant-numeric: tabular-nums; }
@@ -36,7 +37,7 @@
 /* WQ60: a chip per payment method, its icon and amount. */
 .money-methods { display: flex; flex-wrap: wrap; gap: var(--space-2); color: var(--ink); }
 .money-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--surface);
-  border: 1px solid var(--ok-line); font-weight: 650; font-variant-numeric: tabular-nums; }
+  border: 1px solid var(--line-strong); font-weight: 650; font-variant-numeric: tabular-nums; }
 .money-chip svg { color: var(--ok); flex: none; }
 .money-chip--upi svg, .money-chip--online svg { color: var(--hue-violet); }
 .money-chip--card svg { color: var(--hue-sky); }
@@ -62,7 +63,8 @@
   background: var(--brand-soft); color: var(--brand-strong); font-weight: 650; border: 1px solid var(--brand-tint); text-underline-offset: 0.2em; }
 a.pending-item:hover { box-shadow: var(--shadow-2); }
 .pending-item svg { flex: none; }
-.pending-item--now { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-line); }
+/* WQ60b: someone waiting or stock low: the area's colour (red stays for errors). */
+.pending-item--now { background: var(--brand-soft); color: var(--brand-strong); border-color: var(--brand); }
 .pending-item--money { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
 .pending-item--work { background: var(--info-soft); color: var(--info); border-color: var(--info-line); }
 .pending-item--failed { background: var(--neutral-soft); color: var(--neutral); font-weight: 400; border-color: transparent; }
@@ -116,7 +118,7 @@ body.visit-mode .ws-main { font-size: 1.0625rem; }
 }
 .simple > .ws-search, .simple > .simple-row { margin-bottom: var(--space-3); }
 /* WQ55b: a waiting line this person cannot open is plain text; a refused read is said once, with nothing to retry. */
-.pending-item--plain { background: none; padding: 0; color: var(--ink); }
+.pending-item.pending-item--plain { background: none; border-color: transparent; padding: 0; color: var(--ink); }
 .simple-forbidden { margin: 0; color: var(--muted); }
 /* WQ57: a clinic reception's doctors today; a busy block is grey. */
 .doctors-today { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
@@ -127,3 +129,10 @@ body.visit-mode .ws-main { font-size: 1.0625rem; }
 .doctors-today ul li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--brand-soft);
   color: var(--brand-strong); font-weight: 600; font-variant-numeric: tabular-nums; }
 .doctors-today ul li.doctor-busy { background: var(--neutral-soft); color: var(--neutral); }
+
+/* WQ60b: 17 px at phone width on the simple screens: badges, field labels and hints; two payment chips a row. */
+@media (max-width: 760px) {
+  .simple .j-badge, .simple .j-field label, .simple .j-field__hint, .simple .j-field__error, .simple .ws-muted { font-size: var(--text-simple); }
+  .money-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .money-chip { min-width: 0; padding: 4px 8px; gap: 4px; border-radius: var(--radius); white-space: normal; overflow-wrap: anywhere; }
+}

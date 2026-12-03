@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import type { TileHue } from '@jansetu/ui';
 import { formatClock } from '@jansetu/i18n';
 import { CalendarDays, Pill, Plus, Receipt, Search, type LucideIcon } from 'lucide-react';
 import {
@@ -26,8 +27,8 @@ export interface FrontDesk {
   today: TodayApi;
   newPath: string;
   todayPath: string;
-  /** The home's big buttons (the first is the main one). */
-  big: { to: string; label: string; Icon: LucideIcon }[];
+  /** The home's big buttons (the first is the main one); WQ60b `hue`: the tile's colour, by its action. */
+  big: { to: string; label: string; Icon: LucideIcon; hue: TileHue }[];
   /** + New's "what", each an existing flow opened with the visit's patient. */
   choices: { to: string; label: string }[];
   /** The number's lookup (whether it is on Jansetu, the owner's masked name); null when this person may not look up. */
@@ -80,8 +81,8 @@ export function useFrontDesk(): FrontDesk | null {
     return {
       kind: 'doctor', id: user.id, today: todayApi(api, 'doctor'), newPath: '/doctor/new', todayPath: '/doctor/today',
       big: [
-        { to: '/doctor/new', label: t('big.new'), Icon: Plus }, { to: '/doctor/new?find=1', label: t('big.find'), Icon: Search },
-        { to: '/doctor/today', label: t('big.today'), Icon: CalendarDays }, ...(owns ? [{ to: '/doctor/bills', label: t('big.bills'), Icon: Receipt }] : []),
+        { to: '/doctor/new', label: t('big.new'), Icon: Plus, hue: 'area' as const }, { to: '/doctor/new?find=1', label: t('big.find'), Icon: Search, hue: 'sky' as const },
+        { to: '/doctor/today', label: t('big.today'), Icon: CalendarDays, hue: 'amber' as const }, ...(owns ? [{ to: '/doctor/bills', label: t('big.bills'), Icon: Receipt, hue: 'rose' as const }] : []),
       ],
       choices: [
         { to: visitPath('/doctor/new/clinic'), label: t('new.clinicAppointment') }, { to: visitPath('/doctor/new/online'), label: t('new.online') },
@@ -101,8 +102,8 @@ export function useFrontDesk(): FrontDesk | null {
     return {
       kind: 'pharmacy', id: user.id, today: todayApi(api, 'pharmacy'), newPath: '/pharmacy/new', todayPath: '/pharmacy/today',
       big: [
-        { to: '/pharmacy/new', label: t('big.new'), Icon: Plus }, { to: '/pharmacy/new?find=1', label: t('big.find'), Icon: Search },
-        { to: '/pharmacy/sale', label: t('big.sell'), Icon: Pill }, { to: '/pharmacy/today', label: t('big.today'), Icon: CalendarDays },
+        { to: '/pharmacy/new', label: t('big.new'), Icon: Plus, hue: 'area' as const }, { to: '/pharmacy/new?find=1', label: t('big.find'), Icon: Search, hue: 'sky' as const },
+        { to: '/pharmacy/sale', label: t('big.sell'), Icon: Pill, hue: 'violet' as const }, { to: '/pharmacy/today', label: t('big.today'), Icon: CalendarDays, hue: 'amber' as const },
       ],
       choices: [
         { to: visitPath('/pharmacy/consult-now'), label: t('new.video') }, { to: visitPath('/pharmacy/book'), label: t('new.doctor') },
@@ -131,9 +132,9 @@ export function useFrontDesk(): FrontDesk | null {
   const bill = holdsAny(m, ['invoices.create']);
   const bills = page('/partner/invoices', (id) => `/partner/invoices/${id}`);
   const partnerBig = (choices: readonly unknown[]) => [
-    ...(choices.length ? [{ to: '/partner/new', label: t('big.new'), Icon: Plus }, { to: '/partner/new?find=1', label: t('big.find'), Icon: Search }] : []),
-    ...(bill ? [{ to: '/partner/invoices/new', label: t('big.bill'), Icon: Receipt }] : []),
-    ...(register ? [{ to: '/partner/today', label: t('big.today'), Icon: CalendarDays }] : []),
+    ...(choices.length ? [{ to: '/partner/new', label: t('big.new'), Icon: Plus, hue: 'area' as const }, { to: '/partner/new?find=1', label: t('big.find'), Icon: Search, hue: 'sky' as const }] : []),
+    ...(bill ? [{ to: '/partner/invoices/new', label: t('big.bill'), Icon: Receipt, hue: 'rose' as const }] : []),
+    ...(register ? [{ to: '/partner/today', label: t('big.today'), Icon: CalendarDays, hue: 'amber' as const }] : []),
   ];
   if (kind === 'clinic') {
     // WQ57 (P3): a clinic's reception: an appointment now (a walk-in) or later (`bookings.manage`), a bill
