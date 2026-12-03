@@ -137,6 +137,8 @@
   /* A wide table scrolls inside its own box: no page is wider than the phone (WQ54b). */
   .ws-main, .rx-form, .ws-section { grid-template-columns: minmax(0, 1fr); }
   .ws-main { padding: var(--space-4); }
+  /* WQ60c: a little more room inside a card on a phone. */
+  .ws-section { padding: var(--space-4); }
   /* WQ60b: 17 px at phone width. */
   .ws-page-sub { font-size: var(--text-simple); }
   /* WQ54c/WQ54d: one row at 390 px: the short brand, then Home and Menu, each an icon with a short word under it. */

@@ -137,7 +137,8 @@ h1, h2, h3 { line-height: 1.25; margin: 0; letter-spacing: -0.01em; text-wrap: b
 a { color: var(--brand-strong); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 ::selection { background: var(--brand-tint); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); }
+/* WQ60c: above any component's own shadow (`:root` and the doubled pseudo-class outrank one class and a state). */
+:root :focus-visible:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--focus-halo); }
 input, textarea { caret-color: var(--brand); }
 [hidden] { display: none !important; }
 
@@ -157,7 +158,9 @@ input, textarea { caret-color: var(--brand); }
   transition: background-color 120ms ease-out, border-color 120ms ease-out, box-shadow 120ms ease-out;
 }
 /* WQ60b: disabled is a solid muted look (text ≥ 6:1, edge ≥ 3:1), not a faded one. */
-.j-btn[disabled], .j-btn[disabled]:hover { background: var(--neutral-soft); color: var(--neutral); border-color: var(--line-strong); box-shadow: none; cursor: not-allowed; }
+.j-btn[disabled], .j-btn[disabled]:hover { background: var(--neutral-soft); color: var(--neutral); border-color: var(--line-strong); border-style: dashed; box-shadow: none; cursor: not-allowed; }
+/* WQ60c: a disabled main button is a flat muted fill (no edge, no shadow): clearly not the coloured button it becomes. */
+.j-btn--primary[disabled], .j-btn--primary[disabled]:hover { background: var(--line); color: var(--neutral); border-color: transparent; border-style: solid; }
 .j-btn--ghost[disabled], .j-btn--ghost[disabled]:hover { background: transparent; border-color: transparent; color: var(--muted); }
 .j-btn--primary { background: var(--brand); color: var(--brand-ink); box-shadow: var(--shadow-1); }
 .j-btn--primary:not([disabled]):hover { background: var(--brand-strong); }

@@ -62,7 +62,9 @@ export interface Column {
 /**
  * Columns of one series over a short time (a week): one colour, columns ≤ 24px with a 4px rounded top, square at the
  * baseline; a hairline grid at the top value and the baseline; the largest and the `current` column labelled at their cap,
- * every other figure in its tooltip and the table under "tableLabel". Keyboard: each column is focusable and named.
+ * every other figure in its tooltip and the table under "tableLabel". WQ60c: one tab stop per chart: the table (every
+ * figure, by keyboard and screen reader); the drawing is one image named by the title. The day ticks are HTML under the
+ * drawing, so they keep their size (17 px) on a phone however the drawing scales.
  */
 export function ColumnChart({ title, columns, current, tableLabel, headers }: {
   title: string; columns: readonly Column[]; current?: string; tableLabel: string; headers: { name: string; value: string; detail?: string };
@@ -72,7 +74,7 @@ export function ColumnChart({ title, columns, current, tableLabel, headers }: {
   const max = Math.max(0, ...columns.map((c) => c.value));
   const H = 120;
   const TOP = 24;
-  const BOTTOM = 28;
+  const BOTTOM = 4;
   const slot = 56;
   const W = slot * columns.length;
   const bar = Math.min(24, slot - 12);
@@ -81,7 +83,7 @@ export function ColumnChart({ title, columns, current, tableLabel, headers }: {
   return (
     <figure className="chart-figure" aria-labelledby={`${id}-t`}>
       <figcaption id={`${id}-t`} className="chart-title">{title}</figcaption>
-      <svg className="chart-columns" viewBox={`0 0 ${W} ${H + BOTTOM}`} role="group" aria-labelledby={`${id}-t`}>
+      <svg className="chart-columns" viewBox={`0 0 ${W} ${H + BOTTOM}`} role="img" aria-labelledby={`${id}-t`}>
         <line x1={0} x2={W} y1={TOP} y2={TOP} className="chart-grid" />
         <line x1={0} x2={W} y1={H} y2={H} className="chart-axis" />
         {columns.map((c, i) => {
@@ -91,19 +93,20 @@ export function ColumnChart({ title, columns, current, tableLabel, headers }: {
           const r = Math.min(4, h, bar / 2);
           const labelled = c.id === peak || c.id === current || hover === c.id;
           return (
-            <g key={c.id} className={c.id === current ? 'chart-col chart-col--current' : 'chart-col'} tabIndex={0} role="img"
-              aria-label={`${c.name}: ${c.shown}${c.detail ? `, ${c.detail}` : ''}`}
-              onMouseEnter={() => setHover(c.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(c.id)} onBlur={() => setHover(null)}>
+            <g key={c.id} className={c.id === current ? 'chart-col chart-col--current' : 'chart-col'}
+              onMouseEnter={() => setHover(c.id)} onMouseLeave={() => setHover(null)}>
               <title>{`${c.name}: ${c.shown}${c.detail ? ` · ${c.detail}` : ''}`}</title>
               {/* The hit target is the whole slot, taller than the mark. */}
               <rect x={i * slot} y={0} width={slot} height={H + BOTTOM} fill="transparent" />
               {h > 0 && <path d={columnPath(cx - bar / 2, top, bar, h, r)} className="chart-col-mark" />}
               {labelled && c.value > 0 && <text x={cx} y={top - 6} textAnchor="middle" className="chart-value">{c.cap ?? c.shown}</text>}
-              <text x={cx} y={H + 21} textAnchor="middle" className="chart-tick">{c.tick}</text>
             </g>
           );
         })}
       </svg>
+      <ol className="chart-ticks" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
+        {columns.map((c) => <li key={c.id} className={c.id === current ? 'chart-tick chart-tick--current' : 'chart-tick'}>{c.tick}</li>)}
+      </ol>
       <details className="chart-table">
         <summary>{tableLabel}</summary>
         <table className="j-table">

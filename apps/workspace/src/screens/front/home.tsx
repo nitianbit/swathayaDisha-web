@@ -127,7 +127,8 @@ const formatDay = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? formatDateWith
 export function MoneyLine({ day, date }: { day: TodayAnswer; date: string }) {
   const collected = formatPaise(day.totals.collectedMinor);
   const parts = moneyParts(day.totals);
-  const methods = parts.map((p) => ({ key: p.key, text: t(`money.${p.key}`, { amount: formatPaise(p.minor) }) }));
+  // WQ60c: the amount is its own span, kept on one line (the words read as before: "Cash ₹320").
+  const methods = parts.map((p) => ({ key: p.key, text: <Parts of={t.rich(`money.${p.key}`, { amount: <span className="money-amount">{formatPaise(p.minor)}</span> })} /> }));
   const due = day.totals.unpaidMinor;
   const DueIcon = due > 0 ? Clock : CircleCheck;
   return (

@@ -36,6 +36,7 @@
 .money-main__icon { flex: none; padding: 8px; width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--surface); color: var(--ok); }
 /* WQ60: a chip per payment method, its icon and amount. */
 .money-methods { display: flex; flex-wrap: wrap; gap: var(--space-2); color: var(--ink); }
+.money-amount { white-space: nowrap; }
 .money-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--surface);
   border: 1px solid var(--line-strong); font-weight: 650; font-variant-numeric: tabular-nums; }
 .money-chip svg { color: var(--ok); flex: none; }
@@ -133,6 +134,8 @@ body.visit-mode .ws-main { font-size: 1.0625rem; }
 /* WQ60b: 17 px at phone width on the simple screens: badges, field labels and hints; two payment chips a row. */
 @media (max-width: 760px) {
   .simple .j-badge, .simple .j-field label, .simple .j-field__hint, .simple .j-field__error, .simple .ws-muted { font-size: var(--text-simple); }
-  .money-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .money-chip { min-width: 0; padding: 4px 8px; gap: 4px; border-radius: var(--radius); white-space: normal; overflow-wrap: anywhere; }
+  /* WQ60c: two chips a row where they fit (390 px), one at 320 px; words never split, the amount on one line. */
+  .money-line { padding: var(--space-3); }
+  .money-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); width: 100%; }
+  .money-chip { min-width: 0; padding: 4px 8px; gap: 4px; border-radius: var(--radius); flex-wrap: wrap; column-gap: 4px; }
 }

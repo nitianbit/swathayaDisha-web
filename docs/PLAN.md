@@ -2875,6 +2875,28 @@ its Switch line (none; each + New choice keeps its own page's switch). The menu 
 that nothing is chosen for you. Word and PDF rebuilt in `~/Desktop/SwasthaDisha/Jansetu-user-guides` with
 `docs/guides/md2html.py` and `soffice` (as WQ53).
 
+## WQ60c re-check fixes (2026-12-03, from web stage a714c5f)
+
+Looks only: no logic, wording or order changed.
+
+- **Money chips:** the amount is its own span (`t.rich`, the words unchanged) and never breaks. On a phone the chips sit
+  in `repeat(auto-fit, minmax(9rem, 1fr))`: two a row at 390 px, one at 320 px. Cards and the money panel are a little
+  tighter on a phone to give the chips room.
+- **Customer tabs:** 15 px, whole words (`overflow-wrap: normal`). Each tab is at least as wide as its word, with 3 px
+  either side, and five fit 320 px ("Medicines" is 70 px). No word splits at 320, 360 or 390 px.
+- **Charts:**
+  - one tab stop per chart: the "Show as a table" summary, which gives every figure; the drawing is one image named by
+    its title;
+  - the columns are no longer focusable, so the removed `outline: none` has nothing left to hide;
+  - the day ticks are HTML under the drawing, 17 px at any width;
+  - the money bar's slots (1, 2, 3, 5, 6, 7, 8) already leave out colour 4.
+- **Focus halo** sits above any component's own shadow (`:root :focus-visible:focus-visible`). Customer list rows
+  still draw it inside.
+- **Medicines** is green on both apps: Sell medicines in the workspace, Order medicines in the customer app.
+- **Disabled buttons:** a disabled main button is a flat muted fill with no edge. A disabled secondary button has a
+  dashed edge. Both show the not-allowed cursor.
+- **Screenshots** at 390 and 320 px (and desktop) of the five homes and a lab's Today page are in `/tmp/wq60c-shots`.
+
 ## WQ60b review fixes to the redesign (2026-12-03, branch `wq60b/review-fixes` from `wq61/charts` 9475ab4)
 
 Looks only: no logic, wording or order changed.

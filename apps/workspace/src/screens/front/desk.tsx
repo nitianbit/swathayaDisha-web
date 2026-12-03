@@ -103,7 +103,7 @@ export function useFrontDesk(): FrontDesk | null {
       kind: 'pharmacy', id: user.id, today: todayApi(api, 'pharmacy'), newPath: '/pharmacy/new', todayPath: '/pharmacy/today',
       big: [
         { to: '/pharmacy/new', label: t('big.new'), Icon: Plus, hue: 'area' as const }, { to: '/pharmacy/new?find=1', label: t('big.find'), Icon: Search, hue: 'sky' as const },
-        { to: '/pharmacy/sale', label: t('big.sell'), Icon: Pill, hue: 'violet' as const }, { to: '/pharmacy/today', label: t('big.today'), Icon: CalendarDays, hue: 'amber' as const },
+        { to: '/pharmacy/sale', label: t('big.sell'), Icon: Pill, hue: 'green' as const }, { to: '/pharmacy/today', label: t('big.today'), Icon: CalendarDays, hue: 'amber' as const },
       ],
       choices: [
         { to: visitPath('/pharmacy/consult-now'), label: t('new.video') }, { to: visitPath('/pharmacy/book'), label: t('new.doctor') },

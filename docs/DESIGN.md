@@ -22,7 +22,7 @@ Calm, plain and fast. Staff use the workspace for hours; customers may be on a c
   never colour alone: `Badge` and `Alert` draw the tone's icon.
 - **Tiles.** Home buttons and money tiles are soft-hued tiles: the icon large in a white circle, the label in ink. A
   tile's colour follows its action (`data-hue`), not its position: + New is the area colour, Find patient sky, Today
-  amber, bills and money rose, medicines violet or green. Tile hues are ≥ 5:1 with their soft backgrounds.
+  amber, bills and money rose, medicines green. Tile hues are ≥ 5:1 with their soft backgrounds.
 - **Focus** is an ink ring with a white halo (`--focus`, `--focus-halo`), visible on any fill. Disabled controls are a
   solid muted look, never faded.
 - **Charts** use `--chart-1…8`: a palette based on Okabe–Ito, each ≥ 3:1 on white. A chart also tells its series apart

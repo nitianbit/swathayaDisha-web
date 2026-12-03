@@ -8,14 +8,15 @@
 
 /* Columns: one series in one colour; the current column's tick is bold (never colour alone). */
 .chart-columns { display: block; width: 100%; max-width: 480px; height: auto; overflow: visible; }
+/* WQ60c: the day ticks in HTML under the drawing, one per column, at the page's size (17 px on a phone). */
+.chart-ticks { list-style: none; margin: 0; padding: 0; display: grid; width: 100%; max-width: 480px; text-align: center; color: var(--chart-axis);
+  font-size: var(--text-simple); line-height: 1.2; }
+.chart-tick--current { color: var(--chart-text); font-weight: 700; }
 .chart-grid { stroke: var(--chart-grid); stroke-width: 1; }
 .chart-axis { stroke: var(--chart-axis); stroke-width: 1; }
 .chart-col-mark { fill: var(--chart-1); }
-.chart-col:focus { outline: none; }
-.chart-col:focus-visible .chart-col-mark, .chart-col:hover .chart-col-mark { fill: var(--chart-6); }
+.chart-col:hover .chart-col-mark { fill: var(--chart-6); }
 .chart-value { fill: var(--chart-text); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.chart-tick { fill: var(--chart-axis); font-size: 18px; }
-.chart-col--current .chart-tick { fill: var(--chart-text); font-weight: 700; }
 .chart-table summary { cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; color: var(--brand-strong, var(--chart-text)); }
 .chart-table table { margin-top: var(--space-2); }
 

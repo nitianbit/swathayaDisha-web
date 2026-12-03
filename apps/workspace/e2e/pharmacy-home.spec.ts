@@ -308,14 +308,17 @@ async function exampleOne(page: Page, b: Backend, signedIn = false) {
   await page.goto('/#/pharmacy/today');
   await expect(page.getByRole('heading', { name: 'Today', level: 1 })).toBeVisible();
   await expect(money(page).getByRole('paragraph')).toHaveText(['Collected today ₹820.00', 'Cash ₹320.00 · Wallet ₹500.00', 'To collect ₹0.00']);
-  // WQ61: the split as a thin bar named with every part; the last 7 days as columns, each named with its figures (this mock
-  // answers every day with the same register).
+  // WQ61: the split as a thin bar named with every part; the last 7 days as columns (this mock answers every day with the
+  // same register). WQ60c: the drawing is one image named by its title; every day's figures are in its table (the one tab
+  // stop), and the day ticks are words under it.
   await expect(money(page).getByRole('img', { name: 'Money by how it was paid: Cash ₹320.00, Wallet ₹500.00' })).toBeVisible();
   const week = page.getByRole('figure', { name: 'Money collected, last 7 days' });
-  await expect(week.getByRole('img')).toHaveCount(7);
-  await expect(week.getByRole('img', { name: 'Thu, 26 Nov: ₹820.00, 2 entries' })).toBeVisible();
+  await expect(week.getByRole('img')).toHaveCount(1);
+  await expect(week.getByRole('img', { name: 'Money collected, last 7 days' })).toBeVisible();
+  await expect(week.getByText('Thu', { exact: true })).toBeVisible();
   await week.getByText('Show as a table').click();
   await expect(week.getByRole('row')).toHaveCount(8);
+  await expect(week.getByRole('row').filter({ hasText: 'Thu, 26 Nov' })).toHaveText(/₹820\.00.*2 entries/);
   // Each of the 7 days read once for its totals (cached for a minute; the day shown read again on each visit).
   const weekDays = new Set(b.calls.filter((c) => c.path.startsWith('/pharmacy-assisted/today?') && c.path.includes('limit=1'))
     .map((c) => new URLSearchParams(c.path.split('?')[1]).get('date')));

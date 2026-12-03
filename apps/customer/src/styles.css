@@ -15,14 +15,16 @@ body { background: var(--canvas); }
 }
 .app-tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  /* WQ60c: each tab at least as wide as its word (15 px "Medicines" is 70 px; five fit 320 px), the rest shared. */
+  display: grid; grid-template-columns: repeat(5, minmax(max-content, 1fr));
   background: var(--surface); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .app-tab {
   min-height: 60px; display: grid; justify-items: center; align-content: center; gap: 2px;
-  color: var(--muted); text-decoration: none; font-size: var(--text-simple); line-height: 1.15; text-align: center; overflow-wrap: anywhere;
-  padding: 0 3px; letter-spacing: -0.02em;
+  /* WQ60c: 15 px, whole words (a word never splits; "Medicines" fits a fifth of 320 px). */
+  color: var(--muted); text-decoration: none; font-size: var(--text-sm); line-height: 1.15; text-align: center; overflow-wrap: normal;
+  padding: 0 3px; /* a gap between neighbouring words, counted in each tab's least width */
 }
 .app-tab svg { padding: 3px 14px; width: 52px; height: 30px; border-radius: var(--radius-pill); box-sizing: border-box; }
 /* WQ60: the active tab's icon sits in a brand pill (with the bolder word: never colour alone). */
