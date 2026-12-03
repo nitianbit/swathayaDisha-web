@@ -77,6 +77,16 @@ describe('WQ56 doctor dashboard (r39)', () => {
     ]);
   });
 
+  it('WQ61b (r43): the 7 days in one read, oldest first, each in its shape (an odd row left out)', async () => {
+    const { c, calls } = client(() => json(200, { success: true, data: { days: [
+      { date: '2026-11-20', collectedMinor: 100, count: 1, earnedMinor: 50 }, { date: 'bad', collectedMinor: 1 }, { date: '2026-11-21', count: 2 },
+    ] } }));
+    const days = await todayApi(c, 'doctor').days({ from: '2026-11-20', to: '2026-11-26' });
+    expect(days).toEqual([{ date: '2026-11-20', collectedMinor: 100, count: 1, earnedMinor: 50 }, { date: '2026-11-21', collectedMinor: 0, count: 2 }]);
+    expect(calls.map((x) => x.url.replace(/^.*\/api\/v1/, ''))).toEqual(['/specialists/me/today/days?from=2026-11-20&to=2026-11-26']);
+    expect(() => todayApi(c, 'pharmacy').days({ from: '2026-11-26', to: '2026-11-20' })).toThrow();
+  });
+
   it('his Today and private to-dos are /specialists/me; a row opens his pages; earnedMinor is kept', async () => {
     const { c, calls } = client(() => json(200, { success: true, data: { items: [], totals: { collectedMinor: 0, byMethod: {}, unpaidMinor: 0, count: 0, earnedMinor: 50000 } } }));
     const day = await todayApi(c, 'doctor').today({ date: '2026-11-27' });

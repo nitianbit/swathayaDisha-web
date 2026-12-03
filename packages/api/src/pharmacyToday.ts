@@ -153,6 +153,17 @@ export function todayOf(raw: unknown): TodayAnswer {
   };
 }
 
+/** r43: one day's money in a range read. */
+export interface TodayDayTotals { date: string; collectedMinor: number; count: number; earnedMinor?: number }
+/** The range answer in its shape (a missing or odd row is left out, never a crash). */
+export function daysOf(raw: { days?: unknown } | null | undefined): TodayDayTotals[] {
+  const rows = Array.isArray(raw?.days) ? raw!.days as Record<string, unknown>[] : [];
+  return rows.filter((d) => d && typeof d.date === 'string' && isRealDate(d.date)).map((d) => ({
+    date: d.date as string, collectedMinor: num(d.collectedMinor), count: num(d.count),
+    ...(typeof d.earnedMinor === 'number' && Number.isFinite(d.earnedMinor) ? { earnedMinor: d.earnedMinor } : {}),
+  }));
+}
+
 /** A waiting kind's count (0 when the server does not say); `null` when the server could not read that queue. */
 export const pendingCount = (p: TodayPending | undefined, k: PendingKey | LabPendingKey | ClinicPendingKey | DoctorPendingKey): number | null => {
   if (p && k in p && p[k] === null) return null;
@@ -199,6 +210,14 @@ export function todayApi(c: ApiClient, desk: TodayDesk) {
       check(s.length >= TODAY_SEARCH_MIN && s.length <= TODAY_SEARCH_MAX, 'search');
       return c.post<unknown>(`${base}/today/search`, { body: { ...(q.date ? { date: q.date } : {}), q: s, ...(q.cursor ? { cursor: q.cursor } : {}),
         ...(q.limit ? { limit: q.limit } : {}), ...(q.order ? { order: q.order } : {}) } }).then(todayOf);
+    },
+    /**
+     * r43: each day's money for a range (oldest first; `to` default today, `from` default `to` − 6; at most 31 days), equal
+     * to each day's own `totals`; a doctor's days add `earnedMinor`. One call for the 7-day chart.
+     */
+    days: (q: { from: string; to: string }) => {
+      check(isRealDate(q.from) && isRealDate(q.to) && q.from <= q.to, 'dates');
+      return c.get<{ days?: unknown }>(`${base}/today/days`, { query: { from: q.from, to: q.to } }).then(daysOf);
     },
     /** Newest first; open and done alike. */
     todos: (q: { done?: boolean; cursor?: string; limit?: number } = {}): Promise<Page<Todo>> =>

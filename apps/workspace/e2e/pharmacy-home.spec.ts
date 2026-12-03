@@ -35,6 +35,8 @@ interface Backend {
   customers: Json[];
   /** `POST /pharmacy-assisted/patients/lookup`. */
   lookup: Json;
+  /** WQ61b: a server without r43's range read (a bare 404). */
+  noDays?: boolean;
   /** A server before r37c: oldest first whatever `order` asks. */
   oldestFirstOnly: boolean;
   /** Today reads fail as if offline (no answer) while this is set. */
@@ -78,6 +80,15 @@ async function mockBackend(page: Page): Promise<Backend> {
       const last = items[items.length - 1];
       return { items, nextCursor: from + limit < list.length && last ? `${Date.parse(String(last.at))}_${last.id}` : null };
     };
+    // r43: each day's money in one read (this mock's days are all the same register); `noDays`: a server without it.
+    if (path === '/pharmacy-assisted/today/days') {
+      if (b.noDays) return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 404, message: 'Not found' }) });
+      const paid = b.register.filter((r) => r.kind !== 'wallet_topup' && r.paid).reduce((a, r) => a + Number(r.amountMinor), 0);
+      const from = String(url.searchParams.get('from'));
+      const days = Array.from({ length: 7 }, (_, i) => new Date(Date.parse(`${from}T00:00:00Z`) + i * 86_400_000).toISOString().slice(0, 10))
+        .filter((d) => d <= String(url.searchParams.get('to')));
+      return ok(route, { days: days.map((date) => ({ date, collectedMinor: paid, count: b.register.length })) });
+    }
     if (path === '/pharmacy-assisted/today') {
       if (b.offline) return route.abort('internetdisconnected');
       const q = Object.fromEntries(url.searchParams);
@@ -319,12 +330,17 @@ async function exampleOne(page: Page, b: Backend, signedIn = false) {
   await week.getByText('Show as a table').click();
   await expect(week.getByRole('row')).toHaveCount(8);
   await expect(week.getByRole('row').filter({ hasText: 'Thu, 26 Nov' })).toHaveText(/₹820\.00.*2 entries/);
-  // Each of the 7 days read once for its totals (cached for a minute; the day shown read again on each visit).
-  const weekDays = new Set(b.calls.filter((c) => c.path.startsWith('/pharmacy-assisted/today?') && c.path.includes('limit=1'))
+  // WQ61b (r43): the 7 days in one read, the same totals as each day's own (without the range route: each day read once).
+  const weekDays = new Set(b.calls.filter((c) => c.path.startsWith('/pharmacy-assisted/today?') && new URLSearchParams(c.path.split('?')[1]).get('limit') === '1')
     .map((c) => new URLSearchParams(c.path.split('?')[1]).get('date')));
+  const ranges = b.calls.filter((c) => c.path.startsWith('/pharmacy-assisted/today/days?'));
   await page.screenshot({ path: `/tmp/wq61-shots/pharmacy-today-${test.info().project.name}${signedIn ? '-phone' : ''}.png`, fullPage: true });
   // (The phone journey clears the calls after an earlier visit, whose reads are still cached.)
-  if (!signedIn) expect([...weekDays].sort()).toEqual(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']);
+  if (!signedIn && b.noDays) expect([...weekDays].sort()).toEqual(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']);
+  if (!b.noDays) {
+    expect(weekDays.size).toBe(0);
+    if (!signedIn) expect(ranges.map((c) => c.path)).toEqual(['/pharmacy-assisted/today/days?from=2026-11-20&to=2026-11-26']);
+  }
   const rows = page.getByRole('list', { name: 'The day’s visits, sales and tests' }).getByRole('listitem');
   await expect(rows).toHaveCount(2);
   // The time only (the day is the page's); the line in the app's words (r37c `whatParts`).
@@ -411,6 +427,12 @@ async function whoJourneys(page: Page, b: Backend) {
 
 test('example 1: a new patient, a video consult from the wallet, then medicines in cash; Today shows both with totals; a to-do', async ({ page }) => {
   const b = await mockBackend(page);
+  await exampleOne(page, b);
+});
+
+test('WQ61b: on a server without the range read, the 7 days are read one by one, with the same chart', async ({ page }) => {
+  const b = await mockBackend(page);
+  b.noDays = true;
   await exampleOne(page, b);
 });
 
