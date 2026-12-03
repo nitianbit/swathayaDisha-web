@@ -3476,6 +3476,9 @@ rounded data ends, hairline grid; text in text inks; every number also as text; 
   `GET …/today/days?from&to` (each day's totals, the same as its own `/today`; no-store), on every visit of Today. On a server
   without it (a bare 404) the chart falls back to `GET …/today?date=&limit=1` for each of the 7 days (the 6 earlier days
   cached for a minute).
+- WQ61b checks (merged with web stage a714c5f): typecheck clean; Vitest 550/550; the home and Today specs (pharmacy with the
+  range read and with its fallback, lab, clinic, doctor) 93/93; Playwright workspace 1252 passed, 9 skipped, 1 failed
+  (`partner-workspace.spec.ts:1716` tablet; passed on `--last-failed`), through `pw-slot.sh`, 2 workers (config deleted).
 - **Doctor earnings by source**: ranked horizontal bars (largest first, one colour) with each part's figure and count as
   text, under the existing chips (from `breakdown=1`).
 - **Waiting work**: WQ60's icons and urgency already mark each line (the words stay); no chart: it adds nothing to a few counts.
